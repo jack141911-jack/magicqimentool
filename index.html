@@ -4,6 +4,7 @@
 <title>奇門遁甲六碼占卜</title>
 <style>
 :root{
+  color-scheme:light;
   --bg:#eef3ee;
   --bg-elev:#ffffff;
   --ink:#17241f;
@@ -21,40 +22,6 @@
   --radius:14px;
   --serif:'Noto Serif TC','Songti TC','PMingLiU',serif;
   --sans:'Noto Sans TC',-apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei',sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0d1815;
-    --bg-elev:#132420;
-    --ink:#dfece6;
-    --ink-soft:#7fa39a;
-    --line:rgba(223,236,230,0.1);
-    --accent:#4fbd93;
-    --accent-soft:rgba(79,189,147,0.16);
-    --blue:#6fb3e0;
-    --blue-soft:rgba(111,179,224,0.16);
-    --good:#5cd1a0;
-    --good-soft:rgba(92,209,160,0.14);
-    --warn:#d9a556;
-    --warn-soft:rgba(217,165,86,0.14);
-    --shadow:0 1px 2px rgba(0,0,0,0.3),0 12px 32px -16px rgba(0,0,0,0.6);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0d1815;
-  --bg-elev:#132420;
-  --ink:#dfece6;
-  --ink-soft:#7fa39a;
-  --line:rgba(223,236,230,0.1);
-  --accent:#4fbd93;
-  --accent-soft:rgba(79,189,147,0.16);
-  --blue:#6fb3e0;
-  --blue-soft:rgba(111,179,224,0.16);
-  --good:#5cd1a0;
-  --good-soft:rgba(92,209,160,0.14);
-  --warn:#d9a556;
-  --warn-soft:rgba(217,165,86,0.14);
-  --shadow:0 1px 2px rgba(0,0,0,0.3),0 12px 32px -16px rgba(0,0,0,0.6);
 }
 :root[data-theme="light"]{
   --bg:#eef3ee;
@@ -96,22 +63,6 @@ body{
   margin-bottom:28px;
   border-bottom:1px solid var(--line);
 }
-.support-jump{
-  margin-left:auto;
-  flex:none;
-  align-self:center;
-  font-family:var(--sans);
-  font-size:11.5px;
-  color:var(--ink-soft);
-  text-decoration:none;
-  white-space:nowrap;
-  padding:5px 9px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  transition:color .15s,border-color .15s;
-}
-.support-jump:hover{color:var(--accent);border-color:var(--accent);}
-.support-jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .tab-btn{
   appearance:none;
   border:none;
@@ -483,7 +434,7 @@ body{
   outline:none;
 }
 #phoneInput:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
-.hanzi-slot-input, #surnameInput, #givenInput{
+.hanzi-slot-input{
   width:100%;
   font-family:var(--sans);
   font-size:15px;
@@ -495,11 +446,14 @@ body{
   outline:none;
   min-width:0;
 }
-.hanzi-slot-input:focus-visible, #surnameInput:focus-visible, #givenInput:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+.hanzi-slot-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
 .name-input-row{display:flex;gap:10px;}
-.name-input-row #surnameInput{flex:1;}
 
 .mode-toggle{display:flex;gap:8px;margin-bottom:16px;}
+@media (max-width:640px){
+  .mode-toggle{flex-wrap:wrap;}
+  .mode-toggle .mode-btn{flex:1 1 calc(50% - 4px);}
+}
 .mode-btn{
   flex:1;
   border:1px solid var(--line);
@@ -546,7 +500,6 @@ body{
 .hanzi-add-slot:hover{border-color:var(--accent);color:var(--accent);}
 .hanzi-add-slot:disabled{opacity:0.4;cursor:default;}
 .hanzi-add-slot:disabled:hover{border-color:var(--line);color:var(--ink-soft);}
-.name-input-row #givenInput{flex:2;}
 .name-extra-row{
   display:flex;
   flex-wrap:wrap;
@@ -711,196 +664,83 @@ body{
 .pair-chip.warn{background:var(--warn-soft);color:var(--warn);}
 .pair-chip.mixed{background:var(--blue-soft);color:var(--blue);}
 
-/* ── 支持這個工具（贊助 / 匯款） ───────────────────────── */
-.support{
+.site-foot{
   margin-top:44px;
-  padding-top:4px;
-}
-.support-card{
-  background:var(--bg-elev);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  overflow:hidden;
-}
-.support-card summary{
-  list-style:none;
-  cursor:pointer;
-  padding:16px 20px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:14px;
-  font-weight:600;
-  color:var(--ink);
-  user-select:none;
-}
-.support-card summary::-webkit-details-marker{display:none;}
-.support-card summary .s-sub{
-  font-weight:400;
-  font-size:12.5px;
-  color:var(--ink-soft);
-  margin-left:auto;
-  text-align:right;
-}
-.support-card summary .s-caret{
-  flex:none;color:var(--ink-soft);font-size:11px;transition:transform .15s;
-}
-.support-card[open] summary .s-caret{transform:rotate(90deg);}
-.support-card summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
-.support-body{
-  padding:4px 20px 22px;
+  padding-top:16px;
   border-top:1px solid var(--line);
-}
-.support-intro{
-  font-size:13px;
-  color:var(--ink-soft);
-  line-height:1.75;
-  margin:16px 0 20px;
-}
-
-.pay-grid{
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr);
-  gap:20px;
-  align-items:center;
-  margin-bottom:2px;
-}
-
-.pay-qr{
-  margin:0;
-  text-align:center;
-  flex:none;
-}
-.pay-qr .qr-img{
-  width:158px;
-  height:158px;
-  background:#fff;
-  border-radius:10px;
-  padding:9px;
-  box-sizing:border-box;
-  display:block;
-}
-.pay-qr .qr-img svg{width:100%;height:100%;display:block;}
-.qr-cap{
-  font-size:11.5px;
-  font-weight:600;
-  color:var(--blue);
-  letter-spacing:0.04em;
-  margin-top:9px;
-}
-.pay-detail{min-width:0;}
-.qr-note{
-  font-size:11.5px;
-  color:var(--ink-soft);
-  line-height:1.65;
-  margin:10px 0 0;
-}
-
-
-
-.bank-table{
-  border:1px solid var(--line);
-  border-radius:12px;
-  overflow:hidden;
-}
-.bank-row{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:11px 14px;
-  border-bottom:1px solid var(--line);
-}
-.bank-row:last-child{border-bottom:none;}
-.bank-row .bk{
-  font-size:12px;
-  color:var(--ink-soft);
-  letter-spacing:0.04em;
-  flex:none;
-  width:58px;
-}
-.bank-row .bv{
-  font-size:14px;
-  font-weight:600;
-  font-variant-numeric:tabular-nums;
-  letter-spacing:0.03em;
-  color:var(--ink);
-  flex:1;
-  min-width:0;
-  word-break:break-all;
-}
-.bank-row[hidden]{display:none;}
-.reveal-btn{
-  flex:1;
-  text-align:left;
-  border:1px dashed var(--line);
-  background:transparent;
-  color:var(--ink-soft);
-  font-family:var(--sans);
-  font-size:12.5px;
-  padding:6px 10px;
-  border-radius:8px;
-  cursor:pointer;
-  transition:border-color .15s,color .15s;
-}
-.reveal-btn:hover{border-color:var(--accent);color:var(--accent);}
-.reveal-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-.copy-btn{
-  flex:none;
-  border:1px solid var(--line);
-  background:transparent;
-  color:var(--ink-soft);
-  font-family:var(--sans);
-  font-size:11.5px;
-  padding:5px 10px;
-  border-radius:7px;
-  cursor:pointer;
-  transition:border-color .15s,color .15s;
-}
-.copy-btn:hover{border-color:var(--blue);color:var(--blue);}
-.copy-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-.copy-btn.copied{border-color:var(--good);color:var(--good);}
-
-.support-foot{
   font-size:11.5px;
   color:var(--ink-soft);
   line-height:1.7;
-  margin-top:16px;
+  text-align:center;
 }
 @media (max-width:560px){
   /* 窄螢幕：分頁列改成可換行，標籤本身不斷字 */
   .tabbar{flex-wrap:wrap;gap:6px 16px;}
   .tab-btn{white-space:nowrap;font-size:14px;padding:8px 2px 10px;}
-  .support-jump{margin-left:auto;font-size:11px;padding:4px 8px;}
-
-  /* 窄螢幕仍維持並排：QR 縮小，銀行資料改成標籤在上、數值在下 */
-  .pay-grid{gap:12px;}
-  .pay-qr .qr-img{width:116px;height:116px;padding:7px;border-radius:8px;}
-  .qr-cap{font-size:10.5px;margin-top:7px;}
-  .bank-row{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) auto;
-    grid-template-areas:"k btn" "v v";
-    column-gap:8px;
-    row-gap:2px;
-    padding:9px 11px;
-  }
-  .bank-row .bk{grid-area:k;width:auto;font-size:10px;align-self:center;}
-  /* 數值獨佔整行，且不從英文單字中間切斷 */
-  .bank-row .bv{grid-area:v;font-size:13.5px;word-break:normal;overflow-wrap:break-word;}
-  .bank-row .copy-btn{grid-area:btn;justify-self:end;font-size:10.5px;padding:3px 8px;}
-  .qr-note{font-size:11px;}
 }
+/* ── 公司統編 · AI 解讀 ───────────────────────────── */
+.csection-label{font-size:11px;color:var(--ink-soft);letter-spacing:0.08em;margin-bottom:8px;}
+.plate-star-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.plate-star{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;
+  padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);}
+.plate-star .ps-name{font-family:var(--serif);font-weight:700;font-size:15px;}
+.plate-star .ps-name.good{color:var(--good);}
+.plate-star .ps-name.warn{color:var(--warn);}
+.plate-star .ps-desc{font-size:13.5px;line-height:1.6;color:var(--ink);}
+.plate-star .ps-fix{grid-column:2;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+.plate-star .ps-desc b{font-weight:700;}
+.plate-star .ps-fix b{color:var(--accent);font-weight:600;letter-spacing:0.04em;}
+.plate-combo{font-size:13.5px;line-height:1.6;padding:10px 12px;border-radius:10px;margin-bottom:6px;}
+.plate-combo.good{background:var(--good-soft);color:var(--good);}
+.plate-combo.mixed{background:var(--blue-soft);color:var(--blue);}
+.vat-field{margin-bottom:12px;}
+.div-question{margin-bottom:16px;}
+.div-question label{font-size:13px;color:var(--ink);font-weight:600;}
+.vat-field label{font-size:11px;color:var(--ink-soft);display:block;margin-bottom:6px;letter-spacing:0.04em;}
+.q-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.q-chips button{
+  font-size:11.5px;padding:4px 10px;border-radius:999px;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--bg-elev);color:var(--ink-soft);
+}
+.q-chips button:hover{border-color:var(--accent);color:var(--accent);}
+.q-chips button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600;}
+.vat-card{
+  background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.vat-card + .vat-card{margin-top:-4px;}
+.elem-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.elem-table th,.elem-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+.elem-table th{font-size:10.5px;color:var(--ink-soft);letter-spacing:0.06em;font-weight:600;}
+.elem-table td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.elem-table tr.strongest td{background:var(--good-soft);}
+.elem-table tr.pressured td{background:var(--warn-soft);}
+.ai-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px;}
+.ai-btn{
+  border:none;border-radius:10px;padding:10px 18px;font-size:13.5px;font-weight:600;
+  cursor:pointer;background:var(--accent);color:#fff;font-family:inherit;
+}
+.ai-btn:hover{opacity:0.88;}
+.ai-btn[disabled]{opacity:0.45;cursor:not-allowed;}
+.ai-btn.ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line);}
+.ai-btn.ghost:hover{border-color:var(--accent);color:var(--accent);opacity:1;}
+.ai-status{font-size:11.5px;color:var(--ink-soft);flex:1;min-width:120px;}
+.ai-status.err{color:var(--warn);}
+.ai-out{margin-top:16px;font-size:13.5px;line-height:1.8;}
+.ai-out:empty{margin-top:0;}
+.ai-out h3{font-family:var(--serif);font-size:15px;margin:20px 0 6px;color:var(--ink);}
+.ai-out h3:first-child{margin-top:0;}
+.ai-out p{margin:0 0 10px;}
+.ai-out ul{margin:0 0 10px;padding-left:20px;}
+.ai-out li{margin-bottom:4px;}
+.ai-out strong{color:var(--ink);font-weight:700;}
 </style>
 
 <div class="wrap">
   <div class="tabbar" role="tablist">
     <button class="tab-btn active" data-tab="hanzi" type="button" role="tab" aria-selected="true">數字易經</button>
     <button class="tab-btn" data-tab="divination" type="button" role="tab" aria-selected="false">奇門遁甲占卜</button>
-    <button class="tab-btn" data-tab="phone" type="button" role="tab" aria-selected="false">手機號碼</button>
-    <button class="tab-btn" data-tab="name" type="button" role="tab" aria-selected="false">姓名學</button>
-    <button class="tab-btn" data-tab="idcard" type="button" role="tab" aria-selected="false">身分證歷程</button>
-    <a class="support-jump" href="#supportCard">☕ 支持</a>
+    <button class="tab-btn" data-tab="lingshu" type="button" role="tab" aria-selected="false">末三碼數字選擇</button>
   </div>
 
   <section id="panel-hanzi" class="tab-panel active">
@@ -912,14 +752,71 @@ body{
 
     <div class="mode-toggle" id="hanziModeToggle">
       <button class="mode-btn active" data-mode="address" type="button">地址門牌（只抓數字）</button>
+      <button class="mode-btn" data-mode="hutie" type="button">虎鐵</button>
+      <button class="mode-btn" data-mode="phone" type="button">手機號碼</button>
+      <button class="mode-btn" data-mode="company" type="button">公司統編</button>
       <button class="mode-btn" data-mode="text" type="button">萬用文字（含英文／中文筆畫）</button>
     </div>
 
+    <div id="hanziStandardWrap">
     <div class="phone-input-card">
       <div class="hanzi-slots" id="hanziSlots">
         <div class="hanzi-slot" data-slot="0">
           <label>第 1 組</label>
-          <input type="text" class="hanzi-slot-input" placeholder="輸入電話號碼或地址，例如：台北市松山區復興北路193號" autocomplete="off" />
+          <input type="text" class="hanzi-slot-input" placeholder="輸入地址，例如：台北市松山區復興北路193號" autocomplete="off" />
+        </div>
+      </div>
+      <div id="addrQuestionWrap" style="margin-top:12px;">
+      <div class="vat-field">
+        <label>這個地址的用途（選填，複製提示詞時會帶進去）</label>
+        <div class="q-chips pick-chips" id="addrUseChips">
+          <button type="button" data-v="住家">住家</button>
+          <button type="button" data-v="小吃店">小吃店</button>
+          <button type="button" data-v="餐廳">餐廳</button>
+          <button type="button" data-v="五金行">五金行</button>
+          <button type="button" data-v="零售店面">零售店面</button>
+          <button type="button" data-v="辦公室">辦公室</button>
+          <button type="button" data-v="工作室">工作室</button>
+        </div>
+        <input id="addrUseOther" class="hanzi-slot-input" style="margin-top:8px;" placeholder="其他用途，例如：美髮院、補習班（填了會取代上面的選擇）" autocomplete="off" />
+      </div>
+      <div class="vat-field" id="addrLivingWrap" style="display:none;">
+        <label>誰住在這裡（選填，可複選，也可以自己寫）</label>
+        <div class="q-chips pick-chips" id="addrLivingChips">
+          <button type="button" data-v="家庭居住（有孩子）">家庭居住（有孩子）</button>
+          <button type="button" data-v="家庭居住（沒有孩子）">家庭居住（沒有孩子）</button>
+          <button type="button" data-v="與長輩同住">與長輩同住</button>
+          <button type="button" data-v="情侶居住">情侶居住</button>
+          <button type="button" data-v="朋友合租">朋友合租</button>
+          <button type="button" data-v="獨居">獨居</button>
+        </div>
+        <input id="addrLivingOther" class="hanzi-slot-input" style="margin-top:8px;" placeholder="其他，例如：和寵物同住、三代同堂（會跟上面勾的一起帶進去）" autocomplete="off" />
+      </div>
+      <div class="vat-field">
+        <label for="addrQuestionInput">AI 解讀想看什麼（選填，按各地址卡片裡的「複製提示詞」才會用到）</label>
+        <input id="addrQuestionInput" class="hanzi-slot-input" placeholder="例如：這間房子適不適合我們一家住" autocomplete="off" />
+        <div class="q-chips" id="addrQuestionChips">
+          <button type="button" data-q="住在這裡的整體運勢">整體運勢</button>
+          <button type="button" data-q="財運">財運</button>
+          <button type="button" data-q="家人感情與健康">家人感情與健康</button>
+        </div>
+      </div>
+      </div>
+      <div id="hutieWrap" style="margin-top:12px;display:none;">
+        <div class="vat-field">
+          <label>這個地址的用途（選填，複製提示詞時會帶進去）</label>
+          <div class="q-chips pick-chips" id="hutieUseChips">
+            <button type="button" data-v="SPA">SPA</button>
+            <button type="button" data-v="皮拉提斯教室">皮拉提斯教室</button>
+          </div>
+        </div>
+        <div class="vat-field">
+          <label for="hutieQuestionInput">AI 解讀想看什麼（選填，按各地址卡片裡的「複製提示詞」才會用到）</label>
+          <input id="hutieQuestionInput" class="hanzi-slot-input" placeholder="例如：這個點開店，員工好不好帶" autocomplete="off" />
+          <div class="q-chips" id="hutieQuestionChips">
+            <button type="button" data-q="整體運勢">整體運勢</button>
+            <button type="button" data-q="員工管理">員工管理</button>
+          </div>
         </div>
       </div>
       <div class="phone-input-actions">
@@ -933,7 +830,7 @@ body{
     <div class="candidate-list" id="hanziResultList"></div>
 
     <div class="legend-note" id="hanziLegendNote" style="display:none;">
-      萬用文字模式：英文字母採字母序（A=1、B=2…Z=26，不補零，跟地址門牌同一套；身分證分頁另有一套 A=01 補零）；中文字採 Unicode／教育部標準筆畫數，少數部首（如氵、扌、忄）在傳統姓名學裡有時會以本字（水、手、心）的筆畫數計算，可能差一畫左右，僅供參考。地址門牌模式：擷取半形阿拉伯數字，英文字母依字母序換算成數字（A=1、B=2…Z=26，不補零，例如 B1 → 21）；中文字與標點忽略不計。（身分證分頁是獨立的一套，用 A=01 補零。）
+      萬用文字模式：英文字母採字母序（A=1、B=2…Z=26，不補零，跟地址門牌同一套）；中文字採 Unicode／教育部標準筆畫數，少數部首（如氵、扌、忄）在傳統姓名學裡有時會以本字（水、手、心）的筆畫數計算，可能差一畫左右，僅供參考。地址門牌模式：擷取半形阿拉伯數字，英文字母依字母序換算成數字（A=1、B=2…Z=26，不補零，例如 B1 → 21）；中文字與標點忽略不計。
     </div>
 
     <div class="history-section" id="hanziHistorySection">
@@ -944,6 +841,112 @@ body{
       <div class="history-empty" id="hanziHistoryEmpty">尚無查詢紀錄</div>
       <div class="history-list" id="hanziHistoryList"></div>
     </div>
+    </div>
+
+    <div id="hanziPhoneWrap" style="display:none;">
+      <div class="phone-input-card">
+        <label for="phoneInput">候選手機號碼（一行一組）</label>
+        <textarea id="phoneInput" placeholder="0912345678&#10;0987654321&#10;0955123456"></textarea>
+        <div class="vat-field" style="margin-top:12px;">
+          <label for="phoneQuestionInput">AI 解讀想看什麼（選填，按各號碼卡片裡的「複製提示詞」才會用到）</label>
+          <input id="phoneQuestionInput" class="hanzi-slot-input" placeholder="例如：這支號碼對我換工作有沒有幫助" autocomplete="off" />
+          <div class="q-chips" id="phoneQuestionChips">
+            <button type="button" data-q="個性">個性</button>
+            <button type="button" data-q="財運">財運</button>
+            <button type="button" data-q="感情">感情</button>
+          </div>
+        </div>
+        <div class="phone-input-actions">
+          <span class="phone-hint" id="phoneHint">尚未輸入</span>
+          <button class="analyze-btn" id="analyzeBtn" type="button">分析排序</button>
+        </div>
+      </div>
+
+      <div class="empty-state" id="phoneEmptyState">貼上候選號碼並按「分析排序」，結果會顯示在這裡</div>
+
+      <div class="candidate-list" id="candidateList"></div>
+
+      <div class="legend-note" id="phoneLegendNote" style="display:none;">
+        排序依奇門單宮分數（取號碼末六碼）由高到低。靈動格局（皇極八十一數）與數字易經八星（兩兩配對）皆取完整號碼計算，僅供參考、不影響排序。八星配對規則：0、5 不單獨配對，遇 0 視為隱性（標記「隱」，可能拖長時間或降低察覺度）、遇 5 視為顯性放大（標記「顯」）；號碼開頭或結尾若為 0 或 5，則與唯一相鄰數字合看為伏位。
+      </div>
+
+      <!-- 雙人配對：暫時隱藏（2026-08-31），DOM 保留讓下面的 JS 仍抓得到元素；
+           要開回來把這個 wrapper 的 display:none 拿掉即可。 -->
+      <div id="pairToolWrap" style="display:none;">
+      <div class="csection-label" style="margin-top:28px;">雙人配對（夫妻宮）</div>
+      <div class="phone-input-card">
+        <div class="name-input-row">
+          <input id="pairAInput" type="text" placeholder="甲方號碼（例如：0912345678）" autocomplete="off" />
+          <input id="pairBInput" type="text" placeholder="乙方號碼（例如：0987654321）" autocomplete="off" />
+        </div>
+        <div class="phone-input-actions">
+          <span class="phone-hint" id="pairHint">尚未輸入</span>
+          <button class="analyze-btn" id="pairAnalyzeBtn" type="button">比對</button>
+        </div>
+      </div>
+
+      <div class="empty-state" id="pairEmptyState">輸入兩組號碼並按「比對」，結果會顯示在這裡</div>
+
+      <div id="pairResult" style="display:none;">
+        <div class="mini-grid" id="pairSummary" style="grid-template-columns:repeat(2,1fr);"></div>
+        <div class="ling-line" id="pairElementLine"></div>
+        <div class="ling-line" id="pairHeshiLine"></div>
+        <div class="ling-line" id="pairStarLine"></div>
+        <div class="legend-note">
+          宮位相生相剋：比較兩人末六碼「宮位」的五行（相生最佳、同五行為比肩尚可、相剋最忌）。合十格：比較兩人「決定宮位的那一碼」加起來是否等於10（合十為佳）。門迫直配：把兩人宮位定位數字直接配成一組兩碼，查數字易經八星，最忌配出五鬼或延年。這是林博資料「夫妻宮深論」的簡化實作，只取得到明確算法的三個判斷點，僅供參考。
+        </div>
+      </div>
+
+      </div>
+
+      <div class="history-section" id="phoneHistorySection">
+        <div class="history-head">
+          <h2>歷史紀錄</h2>
+          <button class="history-clear" id="phoneHistoryClearBtn" type="button">清除紀錄</button>
+        </div>
+        <div class="history-empty" id="phoneHistoryEmpty">尚無查詢紀錄</div>
+        <div class="history-list" id="phoneHistoryList"></div>
+      </div>
+    </div>
+
+    <div id="hanziCompanyWrap" style="display:none;">
+      <div class="phone-input-card">
+        <div class="vat-field">
+          <label for="vatInput">統一編號（八碼；取末六碼起單宮）</label>
+          <input id="vatInput" class="hanzi-slot-input" inputmode="numeric" maxlength="12" placeholder="例如：12345678" autocomplete="off" />
+        </div>
+        <div class="vat-field">
+          <label for="vatBizInput">公司名稱／行業別（建議填，AI 才講得到你這一行的實際情境）</label>
+          <input id="vatBizInput" class="hanzi-slot-input" placeholder="例如：某某健身器材公司／進口批發" autocomplete="off" />
+        </div>
+        <div class="vat-field">
+          <label for="vatQuestionInput">你想看什麼</label>
+          <input id="vatQuestionInput" class="hanzi-slot-input" placeholder="例如：要不要跟他們簽三年經銷合約" autocomplete="off" />
+          <div class="q-chips" id="vatQuestionChips">
+            <button type="button" data-q="這家公司整體的發展">發展</button>
+            <button type="button" data-q="這家公司的體質">體質</button>
+            <button type="button" data-q="跟這家公司合作的風險">合作風險</button>
+          </div>
+        </div>
+        <div class="phone-input-actions">
+          <span class="phone-hint" id="vatHint">尚未輸入</span>
+          <button class="analyze-btn" id="vatAnalyzeBtn" type="button">排盤</button>
+        </div>
+      </div>
+
+      <div class="empty-state" id="vatEmptyState">輸入統一編號後按「排盤」。排盤是本機算的；結果下方可以「複製提示詞」，貼到 Claude 或 ChatGPT 看 AI 解讀。</div>
+
+      <div id="vatResult" style="display:none;"></div>
+
+      <div class="history-section" id="vatHistorySection">
+        <div class="history-head">
+          <h2>歷史紀錄</h2>
+          <button class="history-clear" id="vatHistoryClearBtn" type="button">清除紀錄</button>
+        </div>
+        <div class="history-empty" id="vatHistoryEmpty">尚無查詢紀錄</div>
+        <div class="history-list" id="vatHistoryList"></div>
+      </div>
+    </div>
   </section>
 
   <section id="panel-divination" class="tab-panel">
@@ -951,6 +954,11 @@ body{
       <div class="eyebrow">奇門遁甲 · 測數起局</div>
       <h1>六碼占卜</h1>
       <p>輸入任意六位數字（如當下想到的數字），起出宮位、八神、九星、八門、天干、地干</p>
+    </div>
+
+    <div class="vat-field div-question">
+      <label for="divQuestionInput">今天你想問什麼？</label>
+      <input id="divQuestionInput" class="hanzi-slot-input" placeholder="例如：這次換工作順不順" autocomplete="off" />
     </div>
 
     <div class="input-card">
@@ -1005,6 +1013,15 @@ body{
       <div class="legend-note">
         分數規則：八神為六合／太陰／九天／值符 +20，九星為天心／天輔／天任 +20，八門為開／休／生 +40，天干、地干為乙丙丁戊各 +10，滿分 100。門迫、擊刑僅作提示，不計入分數。天干地干組合格局取自「陽盤奇門遁甲格局全表」，僅供參考，不影響分數。
       </div>
+
+      <div class="vat-card" id="divAiCard">
+        <div class="csection-label">AI 解讀</div>
+        <div class="ai-actions">
+          <button class="ai-btn" id="divAiCopyBtn" type="button">複製提示詞</button>
+          <span class="ai-status" id="divAiStatus"></span>
+        </div>
+        <div class="ai-out" id="divAiOut"></div>
+      </div>
     </div>
 
     <div class="history-section" id="historySection">
@@ -1017,197 +1034,21 @@ body{
     </div>
   </section>
 
-  <section id="panel-phone" class="tab-panel">
+  <section id="panel-lingshu" class="tab-panel">
     <div class="masthead">
-      <div class="eyebrow">手機號碼 · 選號檢驗</div>
-      <h1>號碼分析</h1>
-      <p>貼上一組或多組候選手機號碼，依奇門單宮分數排序，並附靈動格局（皇極八十一數）參考</p>
+      <div class="eyebrow">東方靈數 2.0 · 三位數組合</div>
+      <h1>選號組合表</h1>
+      <p>22 組三位數組合，依用途分類；選手機、車牌、帳號時可以對照參考</p>
     </div>
 
-    <div class="phone-input-card">
-      <label for="phoneInput">候選手機號碼（一行一組）</label>
-      <textarea id="phoneInput" placeholder="0912345678&#10;0987654321&#10;0955123456"></textarea>
-      <div class="phone-input-actions">
-        <span class="phone-hint" id="phoneHint">尚未輸入</span>
-        <button class="analyze-btn" id="analyzeBtn" type="button">分析排序</button>
-      </div>
-    </div>
-
-    <div class="empty-state" id="phoneEmptyState">貼上候選號碼並按「分析排序」，結果會顯示在這裡</div>
-
-    <div class="candidate-list" id="candidateList"></div>
-
-    <div class="legend-note" id="phoneLegendNote" style="display:none;">
-      排序依奇門單宮分數（取號碼末六碼）由高到低。靈動格局（皇極八十一數）與數字易經八星（兩兩配對）皆取完整號碼計算，僅供參考、不影響排序。八星配對規則：0、5 不單獨配對，遇 0 視為隱性（標記「隱」，可能拖長時間或降低察覺度）、遇 5 視為顯性放大（標記「顯」）；號碼開頭或結尾若為 0 或 5，則與唯一相鄰數字合看為伏位。
-    </div>
-
-    <div class="csection-label" style="margin-top:28px;">雙人配對（夫妻宮）</div>
-    <div class="phone-input-card">
-      <div class="name-input-row">
-        <input id="pairAInput" type="text" placeholder="甲方號碼（例如：0912345678）" autocomplete="off" />
-        <input id="pairBInput" type="text" placeholder="乙方號碼（例如：0987654321）" autocomplete="off" />
-      </div>
-      <div class="phone-input-actions">
-        <span class="phone-hint" id="pairHint">尚未輸入</span>
-        <button class="analyze-btn" id="pairAnalyzeBtn" type="button">比對</button>
-      </div>
-    </div>
-
-    <div class="empty-state" id="pairEmptyState">輸入兩組號碼並按「比對」，結果會顯示在這裡</div>
-
-    <div id="pairResult" style="display:none;">
-      <div class="mini-grid" id="pairSummary" style="grid-template-columns:repeat(2,1fr);"></div>
-      <div class="ling-line" id="pairElementLine"></div>
-      <div class="ling-line" id="pairHeshiLine"></div>
-      <div class="ling-line" id="pairStarLine"></div>
-      <div class="legend-note">
-        宮位相生相剋：比較兩人末六碼「宮位」的五行（相生最佳、同五行為比肩尚可、相剋最忌）。合十格：比較兩人「決定宮位的那一碼」加起來是否等於10（合十為佳）。門迫直配：把兩人宮位定位數字直接配成一組兩碼，查數字易經八星，最忌配出五鬼或延年。這是林博資料「夫妻宮深論」的簡化實作，只取得到明確算法的三個判斷點，僅供參考。
-      </div>
-    </div>
-
-    <div class="history-section" id="phoneHistorySection">
-      <div class="history-head">
-        <h2>歷史紀錄</h2>
-        <button class="history-clear" id="phoneHistoryClearBtn" type="button">清除紀錄</button>
-      </div>
-      <div class="history-empty" id="phoneHistoryEmpty">尚無查詢紀錄</div>
-      <div class="history-list" id="phoneHistoryList"></div>
-    </div>
+    <div class="plate-combo mixed">選號心法一：好的三位數組合放在號碼結尾（最後三碼），結尾代表最終的成果與結局。<br>選號心法二：號碼裡 0 或 5 過多，結尾可加「生氣＋天醫＋延年」（如 141319、9319、1491）調和。</div>
+    <div id="lingshuRefBody"></div>
+    <div class="legend-note" style="margin-top:12px;">來源：《神仙補習班》EP112〈東方靈數 2.0 活用數字篇〉的整理。吉數需搭配行善積德方能長久承受；地雷數字切勿輕易嘗試。</div>
   </section>
 
-  <section id="panel-name" class="tab-panel">
-    <div class="masthead">
-      <div class="eyebrow">姓名學 · 五格剖象</div>
-      <h1>姓名筆畫五格</h1>
-      <p>輸入姓與名，換算天格、人格、地格、外格、總格，可選填日主看十神對照</p>
-    </div>
-
-    <div class="phone-input-card">
-      <label>輸入姓名</label>
-      <div class="name-input-row">
-        <input id="surnameInput" type="text" placeholder="姓（例如：林）" autocomplete="off" />
-        <input id="givenInput" type="text" placeholder="名（例如：印家）" autocomplete="off" />
-      </div>
-      <div class="name-extra-row">
-        <label>日主（選填，需自己已知八字日主）
-          <select id="dayMasterSelect">
-            <option value="">不填</option>
-            <option>甲</option><option>乙</option><option>丙</option><option>丁</option><option>戊</option>
-            <option>己</option><option>庚</option><option>辛</option><option>壬</option><option>癸</option>
-          </select>
-        </label>
-        <label>六親對照
-          <select id="genderSelect">
-            <option value="male">男命</option>
-            <option value="female">女命</option>
-          </select>
-        </label>
-      </div>
-      <div class="phone-input-actions">
-        <span class="phone-hint" id="nameHint">尚未輸入</span>
-        <button class="analyze-btn" id="nameAnalyzeBtn" type="button">計算五格</button>
-      </div>
-    </div>
-
-    <div class="empty-state" id="nameEmptyState">輸入姓名並按「計算五格」，結果會顯示在這裡</div>
-
-    <div id="nameResult" style="display:none;">
-      <div class="csection-label">筆畫拆解</div>
-      <div class="pair-row" id="nameTokenRow"></div>
-
-      <div class="csection-label">五格總覽</div>
-      <div class="mini-grid" id="nameGridSummary" style="grid-template-columns:repeat(5,1fr);"></div>
-
-      <div class="csection-label" style="margin-top:16px;">詳細依據（點開看六親宮位、十神）</div>
-      <div class="grid" id="nameCardGrid"></div>
-
-      <div class="legend-note">
-        天格：單姓為姓的筆畫+1、複姓為兩字筆畫合計。人格：姓最後一字＋名第一字。地格：單名為名的筆畫+1、複名為所有字筆畫合計。總格：全名筆畫合計。外格：總格−人格+1。各格取尾數對應天干五行（見左方筆畫拆解）。十神需先選填日主才會顯示，沒填就只看五格本身。<br>
-        筆畫數採 Unicode／教育部標準字面筆畫，跟傳統康熙姓名學的筆畫數，在少數字（例如「印」，兩者相差一畫）上可能有一畫落差，建議跟你原本熟悉的筆畫表對一下再採用。
-      </div>
-    </div>
-  </section>
-
-  <section id="panel-idcard" class="tab-panel">
-    <div class="masthead">
-      <div class="eyebrow">身分證 · 生命歷程</div>
-      <h1>身分證命格演算</h1>
-      <p>輸入身分證號（1個字母＋9個數字），拆成10個階段，看各階段的命格傾向</p>
-    </div>
-
-    <div class="phone-input-card">
-      <label for="idcardInput">身分證號</label>
-      <input id="idcardInput" type="text" placeholder="例如：L123464910" autocomplete="off" maxlength="10" />
-      <div class="phone-input-actions">
-        <span class="phone-hint" id="idcardHint">尚未輸入</span>
-        <button class="analyze-btn" id="idcardAnalyzeBtn" type="button">計算歷程</button>
-      </div>
-    </div>
-
-    <div class="empty-state" id="idcardEmptyState">輸入身分證號並按「計算歷程」，結果會顯示在這裡</div>
-
-    <div id="idcardResult" style="display:none;">
-      <div class="ling-line"><b id="idcardMostLabel"></b><span id="idcardMostSub"></span></div>
-
-      <div class="csection-label">十個階段</div>
-      <div class="candidate-list" id="idcardStageList"></div>
-
-      <div class="legend-note">
-        字母採字母序換算成2位數（A=01…Z=26），跟9個數字連起來共11個數字，取相鄰重疊兩碼、頭尾各用一次，共10段。第1段（頭兩碼）依林博的算法屬「父母保護期」，書中對這段究竟是0~8歲還是1~10歲寫法不一致，這裡不強行判定年齡、只標階段順序。第2~9段大致對應8–13、13–18…到43–48歲，每段5年；第10段（48歲以後）書中沒有明確的結束年齡，這裡也不編造終點。命格判讀依「哪種命格最多、該現象最明顯」的原則，只統計第2~10段（保護期不計入）。
-      </div>
-    </div>
-  </section>
-
-<footer class="support">
-  <details class="support-card" id="supportCard" open>
-    <summary>
-      <span class="s-caret">▶</span>
-      <span>支持這個工具</span>
-      <span class="s-sub">請我喝杯咖啡 · 掃碼或轉帳</span>
-    </summary>
-    <div class="support-body">
-      <p class="support-intro">
-        這個工具是免費的，也不會蒐集你輸入的任何資料（所有紀錄都只存在你自己的瀏覽器裡）。
-        如果它幫上了忙，歡迎小額贊助，讓它能繼續維護跟更新。金額隨意，心意收到就很開心了。
-      </p>
-
-      <div class="pay-grid">
-        <figure class="pay-qr">
-          <div class="qr-img" id="bankQrBox" role="img" aria-label="銀行 App 掃描捐款 QR code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M0 0.5h7m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h5m3 0h7M0 1.5h1m5 0h1m4 0h1m5 0h2m1 0h1m1 0h2m6 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h3m1 0h4m1 0h1m1 0h5m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m8 0h3m2 0h6m2 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m1 0h1m6 0h4m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h2m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 7.5h5m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1M0 8.5h1m1 0h1m3 0h2m1 0h1m3 0h1m3 0h1m1 0h8m1 0h1m2 0h1m2 0h1m1 0h1M3 9.5h1m4 0h1m1 0h5m2 0h1m2 0h2m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1M0 10.5h2m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h4m3 0h1M0 11.5h2m1 0h1m1 0h1m3 0h1m8 0h3m1 0h2m4 0h2m1 0h1m1 0h1m1 0h1M1 12.5h6m1 0h4m3 0h2m3 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h3M0 13.5h5m9 0h3m3 0h3m1 0h1m1 0h2m2 0h1m3 0h2M0 14.5h1m2 0h2m1 0h1m2 0h1m4 0h5m1 0h1m5 0h1m5 0h1M1 15.5h2m1 0h1m2 0h3m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1m5 0h1m2 0h1M0 16.5h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h5m1 0h1m3 0h3m2 0h1m1 0h2m2 0h1M0 17.5h1m3 0h2m1 0h1m1 0h1m6 0h1m1 0h1m4 0h1m1 0h1m1 0h2m3 0h4M1 18.5h1m1 0h1m2 0h3m1 0h1m1 0h3m1 0h4m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h2M0 19.5h3m1 0h1m2 0h2m1 0h4m1 0h3m3 0h3m1 0h1m2 0h3m1 0h2m1 0h2M0 20.5h1m1 0h1m1 0h4m1 0h1m8 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h2M0 21.5h2m1 0h1m1 0h1m1 0h2m7 0h2m1 0h2m1 0h3m1 0h1m1 0h2m1 0h1m3 0h2M1 22.5h2m3 0h1m1 0h1m2 0h1m3 0h2m3 0h3m1 0h3m1 0h6m1 0h2M0 23.5h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h2M2 24.5h5m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h5m1 0h1m2 0h4M2 25.5h4m8 0h1m2 0h1m2 0h1m1 0h2m3 0h1m2 0h1m4 0h1M0 26.5h2m2 0h4m2 0h1m1 0h1m1 0h2m1 0h2m1 0h5m2 0h2m2 0h3M4 27.5h1m2 0h2m3 0h2m4 0h6m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1M0 28.5h2m1 0h1m1 0h2m2 0h4m1 0h2m1 0h2m3 0h2m2 0h8m1 0h1M8 29.5h1m2 0h3m1 0h1m3 0h6m2 0h2m3 0h2M0 30.5h7m1 0h2m2 0h1m3 0h4m4 0h3m1 0h1m1 0h1m1 0h5M0 31.5h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h4m5 0h2m3 0h1m1 0h1m1 0h1M0 32.5h1m1 0h3m1 0h1m2 0h1m2 0h3m1 0h3m2 0h1m1 0h1m1 0h12M0 33.5h1m1 0h3m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m4 0h4m1 0h1M0 34.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h3m2 0h2m1 0h2m1 0h4M0 35.5h1m5 0h1m2 0h2m1 0h1m2 0h2m1 0h1m3 0h7m1 0h1m1 0h1m3 0h1M0 36.5h7m1 0h3m1 0h1m3 0h2m1 0h3m1 0h2m1 0h5m2 0h4"/></svg></div>
-          <figcaption class="qr-cap">銀行 App 掃描捐款</figcaption>
-        </figure>
-
-        <div class="pay-detail">
-          <div class="bank-table">
-            <div class="bank-row">
-              <span class="bk">銀行</span>
-              <span class="bv" id="bankName">連線商業銀行 LINE Bank</span>
-            </div>
-            <div class="bank-row" id="bankCodeRow" hidden>
-              <span class="bk">代碼</span>
-              <span class="bv" id="bankCode"></span>
-              <button class="copy-btn" type="button" data-copy-target="bankCode">複製</button>
-            </div>
-            <div class="bank-row" id="bankAcctRow" hidden>
-              <span class="bk">帳號</span>
-              <span class="bv" id="bankAccount"></span>
-              <button class="copy-btn" type="button" data-copy-target="bankAccount">複製</button>
-            </div>
-            <div class="bank-row" id="revealRow">
-              <span class="bk">帳號</span>
-              <button class="reveal-btn" id="revealBtn" type="button">點此顯示</button>
-            </div>
-          </div>
-          <p class="qr-note">用 LINE Bank、台灣Pay 或其他支援的網銀 App 掃描，會自動帶入銀行代碼與帳號。不方便掃碼的話，手動輸入也可以。</p>
-        </div>
-      </div>
-
-      <p class="support-foot">
-        贊助純屬自願，跟工具能不能使用完全無關，所有功能都是免費且完整開放的。
-        本工具僅供參考與自我探索，不構成醫療、法律、投資或任何專業建議。
-      </p>
-    </div>
-  </details>
+<footer class="site-foot">
+  不會蒐集你輸入的任何資料，所有紀錄都只存在你自己的瀏覽器裡。<br>
+  本工具僅供參考與自我探索，不構成醫療、法律、投資或任何專業建議。
 </footer>
 </div>
 
@@ -1695,8 +1536,14 @@ function updateHint(len) {
   [...digitHint.children].forEach((s, i) => s.classList.toggle('filled', i < len));
 }
 
+let currentDivCode = null;
 function render(code, recordHistory = true) {
   const r = computeReading(code);
+  if (code !== currentDivCode) {
+    currentDivCode = code;
+    document.getElementById('divAiOut').innerHTML = '';
+    resetDivAiStatus();
+  }
 
   const circumference = 226;
   ringValue.style.strokeDashoffset = circumference - (circumference * r.score / 100);
@@ -1787,6 +1634,10 @@ document.getElementById('randomBtn').addEventListener('click', () => {
 
 /* ---------- 手機號碼分頁 ---------- */
 const phoneInput = document.getElementById('phoneInput');
+const phoneQuestionInput = document.getElementById('phoneQuestionInput');
+document.querySelectorAll('#phoneQuestionChips button').forEach(b => {
+  b.addEventListener('click', () => { phoneQuestionInput.value = b.dataset.q; });
+});
 const phoneHint = document.getElementById('phoneHint');
 const analyzeBtn = document.getElementById('analyzeBtn');
 const phoneEmptyState = document.getElementById('phoneEmptyState');
@@ -1867,7 +1718,8 @@ function analyzeOne(raw) {
   const lingNum = lingdong(digits);
   const ling = LINGDONG[lingNum - 1];
   const pairs = baxingPairs([...digits]);
-  return { raw, digits, last6, reading, lingNum, ling, pairs, invalid: false };
+  const lingshu = lingshuMatches(digits);
+  return { raw, digits, last6, reading, lingNum, ling, pairs, lingshu, invalid: false };
 }
 
 function candidateCardHTML(c, rank) {
@@ -1891,6 +1743,7 @@ function candidateCardHTML(c, rank) {
       <div class="cbadges">
         <span class="ling-badge ${lingClass}">靈動${c.lingNum}・${c.ling[0]}</span>
         ${r.hazardHit ? '<span class="hazard-mini">⚠犯忌</span>' : ''}
+        ${lingshuBadges(c.lingshu)}
       </div>
       <span class="chev">›</span>
     </summary>
@@ -1900,6 +1753,8 @@ function candidateCardHTML(c, rank) {
       <div class="pair-row">
         ${c.pairs.map(p => `<span class="pair-chip ${STAR_LEVEL[p.displayStar] || 'mixed'}">${pairLabel(p)}</span>`).join('')}
       </div>
+      <div class="csection-label">東方靈數 2.0・末三碼</div>
+      ${lingshuSectionHTML(c.lingshu)}
       <div class="csection-label">末六碼奇門單宮（${r.code}）</div>
       <div class="mini-grid">
         <div class="mini-chip"><div class="mk">宮位</div><div class="mv">${r.palace}</div></div>
@@ -1909,8 +1764,22 @@ function candidateCardHTML(c, rank) {
         <div class="mini-chip"><div class="mk">天干</div><div class="mv">${r.gan1}</div></div>
         <div class="mini-chip"><div class="mk">地干</div><div class="mv">${r.gan2}</div></div>
       </div>
+      <div class="csection-label">AI 解讀（末六碼 ${r.code}）</div>
+      <div class="ai-actions">
+        <button class="ai-btn phone-ai-copy" type="button">複製提示詞</button>
+        <span class="ai-status phone-ai-status">按下會把提示詞複製到剪貼簿，貼到 Claude 或 ChatGPT 就可以了</span>
+      </div>
+      <div class="ai-out phone-ai-out"></div>
     </div>
   `;
+}
+
+// 每張號碼卡片各自接「複製提示詞」；「想看什麼」在按下的當下才讀，分析完再填也算數。
+function wirePhoneAi(details, c) {
+  const copyBtn = details.querySelector('.phone-ai-copy');
+  if (!copyBtn) return;
+  wireCopyPrompt(copyBtn, details.querySelector('.phone-ai-status'), details.querySelector('.phone-ai-out'),
+    () => buildPhonePrompt(analyzePhoneForAi(c, phoneQuestionInput.value.trim())));
 }
 
 function renderCandidates(list) {
@@ -1923,6 +1792,7 @@ function renderCandidates(list) {
     details.className = 'candidate';
     if (i === 0) details.open = true;
     details.innerHTML = candidateCardHTML(c, i + 1);
+    wirePhoneAi(details, c);
     candidateList.appendChild(details);
   });
   invalid.forEach(c => {
@@ -1964,7 +1834,6 @@ function convertToken(ch) {
   if (/[0-9]/.test(ch)) return { ch, digits: ch, kind: 'digit' };
   if (/[A-Za-z]/.test(ch)) {
     // A=1、B=2…Z=26，不補零（與地址門牌模式一致）。
-    // 身分證歷程分頁是獨立的一套，仍維持 A=01 補零，不要跟著改。
     const n = ch.toUpperCase().charCodeAt(0) - 64;
     return { ch, digits: String(n), kind: 'letter' };
   }
@@ -1985,12 +1854,65 @@ function convertToDigits(raw) {
 let hanziMode = 'address';
 const CLASS_TO_VAR = { good: 'var(--good)', warn: 'var(--warn)', mixed: 'var(--blue)' };
 const HANZI_HISTORY_KEY = 'qimen_hanzi_history_v1';
+// 「虎鐵」是地址門牌的分身：換算、八星、卡片都一樣，只差用途選項與想看什麼。
+const HANZI_MODE_LABEL = { address: '地址門牌', hutie: '虎鐵', text: '萬用文字' };
+const isAddrLike = m => m === 'address' || m === 'hutie';
 const HANZI_PLACEHOLDERS = {
-  address: '輸入電話號碼或地址，例如：台北市松山區復興北路193號',
+  address: '輸入地址，例如：台北市松山區復興北路193號',
+  hutie: '輸入地址，例如：台北市松山區復興北路193號',
   text: '例如：王小明、ABC123'
 };
 
 const hanziModeToggle = document.getElementById('hanziModeToggle');
+// 地址用途：單選（再按一次取消）；選「住家」才顯示居住型態（可複選）
+const addrUseChips = document.getElementById('addrUseChips');
+const addrLivingWrap = document.getElementById('addrLivingWrap');
+addrUseChips.querySelectorAll('button').forEach(b => {
+  b.addEventListener('click', () => {
+    const turnOn = !b.classList.contains('on');
+    addrUseChips.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.toggle('on', turnOn);
+    addrLivingWrap.style.display = (turnOn && b.dataset.v === '住家') ? 'block' : 'none';
+  });
+});
+document.querySelectorAll('#addrLivingChips button').forEach(b => {
+  b.addEventListener('click', () => b.classList.toggle('on'));
+});
+function addrContext() {
+  const other = document.getElementById('addrUseOther').value.trim();
+  const picked = addrUseChips.querySelector('button.on');
+  const use = other || (picked ? picked.dataset.v : '');
+  const living = use === '住家'
+    ? [...document.querySelectorAll('#addrLivingChips button.on')].map(b => b.dataset.v)
+        .concat(document.getElementById('addrLivingOther').value.trim() || [])
+    : [];
+  return { use, living, question: document.getElementById('addrQuestionInput').value.trim() };
+}
+// 虎鐵：用途單選（再按一次取消），沒有居住型態；沒填想看什麼時預設談整體運勢與員工管理
+const hutieUseChips = document.getElementById('hutieUseChips');
+hutieUseChips.querySelectorAll('button').forEach(b => {
+  b.addEventListener('click', () => {
+    const turnOn = !b.classList.contains('on');
+    hutieUseChips.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.toggle('on', turnOn);
+  });
+});
+document.querySelectorAll('#hutieQuestionChips button').forEach(b => {
+  b.addEventListener('click', () => { document.getElementById('hutieQuestionInput').value = b.dataset.q; });
+});
+function hutieContext() {
+  const picked = hutieUseChips.querySelector('button.on');
+  return {
+    use: picked ? picked.dataset.v : '',
+    living: [],
+    business: true,   // 虎鐵一定是做生意的地點，分析原則用商業版
+    question: document.getElementById('hutieQuestionInput').value.trim(),
+    defaultQuestion: '（使用者沒有填想看的主題，請就整體運勢與員工管理一起談）'
+  };
+}
+document.querySelectorAll('#addrQuestionChips button').forEach(b => {
+  b.addEventListener('click', () => { document.getElementById('addrQuestionInput').value = b.dataset.q; });
+});
 const hanziSlots = document.getElementById('hanziSlots');
 const hanziAddSlotBtn = document.getElementById('hanziAddSlotBtn');
 const hanziAnalyzeBtn = document.getElementById('hanziAnalyzeBtn');
@@ -2005,12 +1927,20 @@ function updateHanziPlaceholders() {
   const ph = HANZI_PLACEHOLDERS[hanziMode] || '輸入內容';
   hanziSlots.querySelectorAll('.hanzi-slot-input').forEach(inp => { inp.placeholder = ph; });
 }
+function setHanziMode(mode) {
+  hanziMode = mode;
+  hanziModeToggle.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  const company = mode === 'company';
+  const phone = mode === 'phone';
+  document.getElementById('hanziStandardWrap').style.display = (company || phone) ? 'none' : 'block';
+  document.getElementById('hanziPhoneWrap').style.display = phone ? 'block' : 'none';
+  document.getElementById('hanziCompanyWrap').style.display = company ? 'block' : 'none';
+  if (!company && !phone) updateHanziPlaceholders();
+  document.getElementById('addrQuestionWrap').style.display = mode === 'address' ? 'block' : 'none';
+  document.getElementById('hutieWrap').style.display = mode === 'hutie' ? 'block' : 'none';
+}
 hanziModeToggle.querySelectorAll('.mode-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    hanziMode = btn.dataset.mode;
-    hanziModeToggle.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
-    updateHanziPlaceholders();
-  });
+  btn.addEventListener('click', () => setHanziMode(btn.dataset.mode));
 });
 
 function renumberHanziSlots() {
@@ -2042,7 +1972,7 @@ hanziAddSlotBtn.addEventListener('click', addHanziSlot);
 
 function extractAddressDigits(raw) {
   // 英文字母依字母序換算成數字：A=1、B=2…Z=26（不補零，例如 B1 → 21）。
-  // 與「萬用文字」模式一致。身分證歷程分頁是獨立的一套，仍用 A=01 補零。
+  // 與「萬用文字」模式一致。
   return [...raw].map(ch => {
     if (ch >= '0' && ch <= '9') return ch;
     if (/[A-Za-z]/.test(ch)) return String(ch.toUpperCase().charCodeAt(0) - 64);
@@ -2058,7 +1988,7 @@ function addressNotice(raw) {
 }
 function analyzeHanziEntry(raw, mode) {
   let digits, tokens = null, notice = null;
-  if (mode === 'address') {
+  if (isAddrLike(mode)) {
     digits = extractAddressDigits(raw);
     notice = addressNotice(raw);
   } else {
@@ -2075,7 +2005,7 @@ function analyzeHanziEntry(raw, mode) {
 }
 
 function hanziEntryCardHTML(r, rank) {
-  const modeLabel = r.mode === 'address' ? '地址門牌' : '萬用文字';
+  const modeLabel = HANZI_MODE_LABEL[r.mode] || '萬用文字';
   const ev = r.verdicts ? r.verdicts.ending : null;
   return `
     <summary>
@@ -2115,6 +2045,14 @@ function hanziEntryCardHTML(r, rank) {
           </div>
         </div>
       ` : ''}
+      ${isAddrLike(r.mode) && r.pairs.length ? `
+        <div class="csection-label">AI 解讀</div>
+        <div class="ai-actions">
+          <button class="ai-btn addr-ai-copy" type="button">複製提示詞</button>
+          <span class="ai-status addr-ai-status">按下會把提示詞複製到剪貼簿，貼到 Claude 或 ChatGPT 就可以了</span>
+        </div>
+        <div class="ai-out addr-ai-out"></div>
+      ` : ''}
     </div>
   `;
 }
@@ -2125,6 +2063,12 @@ function renderHanziResults(results) {
     details.className = 'candidate';
     if (i === 0) details.open = true;
     details.innerHTML = hanziEntryCardHTML(r, i + 1);
+    const copyBtn = details.querySelector('.addr-ai-copy');
+    if (copyBtn) {
+      // 「想看什麼」在按下的當下才讀，轉換完再填也算數
+      wireCopyPrompt(copyBtn, details.querySelector('.addr-ai-status'), details.querySelector('.addr-ai-out'),
+        () => buildAddressPrompt(r, r.mode === 'hutie' ? hutieContext() : addrContext()));
+    }
     hanziResultList.appendChild(details);
   });
 }
@@ -2178,13 +2122,11 @@ function renderHanziHistoryList() {
     row.innerHTML = `
       <span class="history-dot" style="background:${dotColor}"></span>
       <span class="history-code">${entry.raw}</span>
-      <span class="history-mid">${entry.mode === 'address' ? '地址門牌' : '萬用文字'} · 數字${digits || '—'}${tail}</span>
+      <span class="history-mid">${HANZI_MODE_LABEL[entry.mode] || '萬用文字'} · 數字${digits || '—'}${tail}</span>
       <span class="history-time">${relativeTime(entry.ts)}</span>
     `;
     row.addEventListener('click', () => {
-      hanziMode = entry.mode;
-      hanziModeToggle.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === entry.mode));
-      updateHanziPlaceholders();
+      setHanziMode(entry.mode);
       hanziSlots.querySelector('.hanzi-slot-input').value = entry.raw;
       const r = analyzeHanziEntry(entry.raw, entry.mode);
       renderHanziResults([r]);
@@ -2213,275 +2155,73 @@ hanziAnalyzeBtn.addEventListener('click', () => {
 });
 
 
-/* ---------- 姓名學（五格剖象）分頁 ---------- */
-const GRID_PALACE = {
-  '天格':'父母宮', '人格':'本命宮（日主）／夫妻宮', '地格':'子女、下屬', '外格':'僕役宮、心緣宮', '總格':'一生總結'
-};
-const STEM_ORDER = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
-const STEM_ELEMENT = {
-  '甲':'陽木','乙':'陰木','丙':'陽火','丁':'陰火','戊':'陽土',
-  '己':'陰土','庚':'陽金','辛':'陰金','壬':'陽水','癸':'陰水'
-};
-const DIGIT_TO_STEM = {1:'甲',2:'乙',3:'丙',4:'丁',5:'戊',6:'己',7:'庚',8:'辛',9:'壬',0:'癸'};
-function digitToStem(lastDigit) { return DIGIT_TO_STEM[lastDigit]; }
+/* ---------- 東方靈數 2.0 三位數組合（來源：《神仙補習班》EP112，使用者整理的試算表） ---------- */
+const LS_COMBOS = [
+  { cat:'事業與財富類', codes:['313','414','919'], title:'大格局蝴蝶雙飛局', desc:'兩大數字夾一小數字，幫助能量快速躍升（「飛起來」的感覺），快速進財。', note:'適合已有一定成就的大老闆、高階主管，或準備從小格局轉大格局的創業者過渡期使用（一般人硬用容易空轉）。' },
+  { cat:'事業與財富類', codes:['626','828','868'], title:'一般人蝴蝶雙飛局', desc:'溫和穩健地提升財運與貴人運，幫助一般人順利改運、賺錢。', note:'適合一般上班族、市井小民。極推 868（全膚質適用，上中下游皆宜，也能用來化解壞磁場）。' },
+  { cat:'事業與財富類', codes:['149'], title:'天之財庫（純陽／極陽之數）', desc:'代表天庫與正財，能量剛強。', note:'適合大企業主、個性剛硬或男性特質較強者。前提是平時必須行善積德，否則難以承受。' },
+  { cat:'事業與財富類', codes:['928'], title:'地之財庫（純陰／極陰之數）', desc:'代表地庫，正財與偏財皆能吸引，副作用較小。', note:'適合女性或所有人使用，較不嚴肅、大眾皆宜。同樣需要搭配做善事來累積福報。' },
+  { cat:'事業與財富類', codes:['213'], title:'創業破局、大破大立', desc:'絕命加天醫，能洗掉舊有模式並開創新局，執行力強且最終能獲得財富果實。', note:'適合創業者（無論是存小錢想創業，或高管離職創業皆適用）。' },
+  { cat:'事業與財富類', codes:['786'], title:'穩健正商、培養自律', desc:'延年加天醫，能訓練責任心、自律性，願意學習新技能並帶來財富。', note:'適合中小企業主、正商人士，以及剛畢業、對未來感到迷茫的社會新鮮人。' },
+  { cat:'事業與財富類', codes:['286'], title:'小確幸與不動產副業', desc:'小貴人加財富，能慢慢累積小錢、每天都有小確幸，甚至有機會靠副業投資不動產當包租公／婆。', note:'適合胸無大志、不想發炸財，只求安穩生活與每天一點小確幸的人。' },
+  { cat:'事業與財富類', codes:['268'], title:'小錢賺大錢、高效率獲利', desc:'小延年加天醫，能守住小錢，並用有限的迷你時間找到好機會賺到新資金。', note:'適合時間被壓縮、需同時兼顧工作與家庭（養上養下）的三明治族群。' },
+  { cat:'事業與財富類', codes:['731'], title:'小資翻身、低風險嘗試', desc:'小絕命配大天醫，代表只動用小部分資本去嘗試，就算跌倒也只是小跌，風險較低。', note:'適合退休族或年紀較長（接近 60 歲）、輸不起但又想再拚一把的人（副作用是容易筋骨痠痛）。' },
+  { cat:'事業與財富類', codes:['319'], title:'守財與財務止血', desc:'幫助解決賺得多卻存不到錢、大破財（如每月刷爆卡）的狀況。', note:'建議僅放在銀行帳戶使用，不建議用於車牌或手機號碼（一般人命格不對若亂用容易引發其他事端）。', caution:true },
+  { cat:'職場、公職與貴人類', codes:['913'], title:'職場穩定加薪', desc:'能讓人在原本的職位上坐得長久，並獲得不錯的薪水回報。', note:'適合一般公務員，或不想換工作但想在原職位加薪的固定上班族。' },
+  { cat:'職場、公職與貴人類', codes:['369'], title:'升官與高階公職', desc:'專助官運與職位晉升。', note:'僅限軍、公、教人員（有國家執照、幫國家做事者）使用；一般人使用會像 145 一樣導致努力化為烏有。', caution:true },
+  { cat:'職場、公職與貴人類', codes:['413'], title:'單純招財與貴人', desc:'能吸引有錢的貴人相助，帶來財富。', note:'適合想單純招貴人與求財的民眾。' },
+  { cat:'桃花、魅力與創作靈感類', codes:['613'], title:'招桃花、文筆與內在情感', desc:'能帶來豐富的情感與文筆桃花，散發柔和氛圍。', note:'適合想招桃花、女性藝人（或具女性特質者），以及作家、編劇、畫家等需要創作靈感的人（一般工程師或已婚者慎用，易招曖昧或外遇）。' },
+  { cat:'桃花、魅力與創作靈感類', codes:['713'], title:'時尚魅力、口才與外在自信', desc:'讓人變時尚、注重打理外表、越變越好看，且口才極佳（舌燦蓮花）、有自信。', note:'適合男性藝人（或具女性特質者）、業務人員、音樂創作者，以及遇到瓶頸想突破現狀的藝術創作者。' },
+  { cat:'桃花、魅力與創作靈感類', codes:['986'], title:'喜慶脫單、遇見真愛', desc:'98 代表喜慶與飯局／聚會多，能增加約會機會；86 結尾代表喜事有成、遇見好對象。', note:'適合空窗已久、想認真談戀愛並遇見真愛的人。' },
+  { cat:'心靈平靜與公益價值類', codes:['491'], title:'找尋生命價值、公益帶財', desc:'透過做慈善、幫助他人找到生命意義，同時兼顧身體健康與帶來財富。', note:'適合財富自由但內心空虛的退休族，以及基金會、慈善單位使用。' },
+  { cat:'心靈平靜與公益價值類', codes:['619'], title:'內心平靜、自我轉念', desc:'延年壓制六煞的負面情緒，雖然內心戲多但能迅速轉為正向、找到平靜。', note:'適合不求名利、只追求內心平靜的人。' },
+  { cat:'務必避開的地雷組合', codes:['145'], title:'化為塵土（大忌）', desc:'看似藏在好數字裡，但會讓所有努力與成就如沙堡般瞬間坍塌、化為烏有。', note:'一般人絕對禁用，僅適合出家人或修行人（斷除慾望、修行有成）。', mine:true },
+  { cat:'務必避開的地雷組合', codes:['768'], title:'貴人轉小人、不打不相識', desc:'76 代表交劍煞（易有口舌是非、刀劍血光），先遇貴人後反目，但因有 8 結尾最後會贏。', note:'盡量避免使用；若生命中已出現 76 磁場導致合夥破局，可大量使用 868 來洗掉壞磁場。', mine:true },
+  { cat:'務必避開的地雷組合', codes:['153'], title:'能量過度外放（變成 1313）', desc:'中間夾 5 會把前後數字放大兩倍，雖然財運加倍，但負面特質（如變胖、心血管疾病）也會加倍。', note:'0 與 5 容易造成磁場極端化（0 讓能量消失、5 讓能量暴衝），選號時應盡量避開。', mine:true },
+  { cat:'務必避開的地雷組合', codes:['719'], title:'愛罵人、碎念', desc:'禍害加延年，會讓人嘴巴變得很愛罵人、絮絮叨叨沒完沒了。', note:'影片中特別提醒勿與 619 混淆。', mine:true }
+];
 
-const SHIEN_LIUQIN = {
-  '正官': {male:'女兒、侄女、外婆', female:'老公、姐夫、妹婿'},
-  '七殺': {male:'兒子、姐夫、妹婿／侄兒', female:'情人、兒媳、夫家姐妹'},
-  '正印': {male:'母親、外甥女、孫子', female:'祖父、女婿、孫子'},
-  '偏印': {male:'祖父、外孫、岳母', female:'母親、孫女、外婆'},
-  '比肩': {male:'兄弟、姑丈', female:'姐妹、公公'},
-  '劫財': {male:'姐妹、媳婦、伯叔', female:'兄弟、祖母'},
-  '食神': {male:'女婿、外公、孫子', female:'女兒、夫家姐妹'},
-  '傷官': {male:'祖母、孫女、岳母', female:'兒子、伯叔'},
-  '正財': {male:'妻子、兄嫂、弟媳', female:'父親、伯叔'},
-  '偏財': {male:'父親、情人', female:'婆婆、兄嫂、姑母'}
-};
-const DAYMASTER_TABLE = {
-  '甲': ['比肩','劫財','食神','傷官','偏財','正財','七殺','正官','偏印','正印'],
-  '乙': ['劫財','比肩','傷官','食神','正財','偏財','正官','七殺','正印','偏印'],
-  '丙': ['偏印','正印','比肩','劫財','食神','傷官','偏財','正財','七殺','正官'],
-  '丁': ['正印','偏印','劫財','比肩','傷官','食神','正財','偏財','正官','七殺'],
-  '戊': ['七殺','正官','偏印','正印','比肩','劫財','食神','傷官','偏財','正財'],
-  '己': ['正官','七殺','正印','偏印','劫財','比肩','傷官','食神','正財','偏財'],
-  '庚': ['偏財','正財','七殺','正官','偏印','正印','比肩','劫財','食神','傷官'],
-  '辛': ['正財','偏財','正官','七殺','正印','偏印','劫財','比肩','傷官','食神'],
-  '壬': ['食神','傷官','偏財','正財','七殺','正官','偏印','正印','比肩','劫財'],
-  '癸': ['傷官','食神','正財','偏財','正官','七殺','正印','偏印','劫財','比肩']
-};
+function lsCls(combo) { return combo.mine ? 'warn' : (combo.caution ? 'mixed' : 'good'); }
+const LS_BY_CODE = {};
+LS_COMBOS.forEach(c => c.codes.forEach(code => { LS_BY_CODE[code] = c; }));
 
-function nameStrokeTokens(str) {
-  return [...str].map(ch => ({ ch, strokes: STROKE_MAP[ch] }));
+// 只看末三碼：這份資料的用法是把好組合放在號碼結尾，所以只比對最後三碼（照字面比對）
+function lingshuMatches(digits) {
+  const last3 = digits.slice(-3);
+  return { last3, combo: LS_BY_CODE[last3] || null };
 }
-function computeFiveGrids(sTokens, gTokens) {
-  const sStrokes = sTokens.map(t => t.strokes).filter(n => n !== undefined);
-  const gStrokes = gTokens.map(t => t.strokes).filter(n => n !== undefined);
-  if (!sStrokes.length || !gStrokes.length) return null;
-  const sSum = sStrokes.reduce((a,b) => a+b, 0);
-  const gSum = gStrokes.reduce((a,b) => a+b, 0);
-  const tian = sStrokes.length === 1 ? sStrokes[0] + 1 : sSum;
-  const ren = sStrokes[sStrokes.length-1] + gStrokes[0];
-  const di = gStrokes.length === 1 ? gStrokes[0] + 1 : gSum;
-  const zong = sSum + gSum;
-  const wai = zong - ren + 1;
-  return { 天格:tian, 人格:ren, 地格:di, 外格:wai, 總格:zong };
-}
-function stemInfo(n) {
-  const stem = digitToStem(n % 10);
-  return { stem, element: STEM_ELEMENT[stem] };
-}
-
-const surnameInput = document.getElementById('surnameInput');
-const givenInput = document.getElementById('givenInput');
-const dayMasterSelect = document.getElementById('dayMasterSelect');
-const genderSelect = document.getElementById('genderSelect');
-const nameHint = document.getElementById('nameHint');
-const nameAnalyzeBtn = document.getElementById('nameAnalyzeBtn');
-const nameEmptyState = document.getElementById('nameEmptyState');
-const nameResult = document.getElementById('nameResult');
-const nameTokenRow = document.getElementById('nameTokenRow');
-const nameGridSummary = document.getElementById('nameGridSummary');
-const nameCardGrid = document.getElementById('nameCardGrid');
-
-function updateNameHint() {
-  const s = surnameInput.value.trim(), g = givenInput.value.trim();
-  nameHint.textContent = (s || g) ? `姓 ${s.length} 字・名 ${g.length} 字` : '尚未輸入';
-}
-surnameInput.addEventListener('input', updateNameHint);
-givenInput.addEventListener('input', updateNameHint);
-
-nameAnalyzeBtn.addEventListener('click', () => {
-  const s = surnameInput.value.trim();
-  const g = givenInput.value.trim();
-  if (!s || !g) return;
-
-  const sTokens = nameStrokeTokens(s);
-  const gTokens = nameStrokeTokens(g);
-  const allTokens = [...sTokens, ...gTokens];
-  nameTokenRow.innerHTML = allTokens.map(t =>
-    t.strokes === undefined
-      ? `<span class="pair-chip warn">${t.ch}→無法辨識</span>`
-      : `<span class="pair-chip mixed">${t.ch}→${t.strokes}畫</span>`
-  ).join('');
-
-  const grids = computeFiveGrids(sTokens, gTokens);
-  if (!grids) {
-    nameGridSummary.innerHTML = '';
-    nameCardGrid.innerHTML = '<div class="empty-state">姓或名裡沒有可辨識筆畫數的字，無法計算五格。</div>';
-    nameEmptyState.style.display = 'none';
-    nameResult.style.display = 'block';
-    return;
+function lingshuSectionHTML(ls) {
+  if (!ls.combo) {
+    return `<div class="plate-combo mixed">末三碼 ${ls.last3} 不在組合表裡。</div>`;
   }
-
-  const dayMaster = dayMasterSelect.value;
-  const gender = genderSelect.value;
-
-  nameGridSummary.innerHTML = Object.entries(grids).map(([label, n]) => {
-    const info = stemInfo(n);
-    return `<div class="mini-chip"><div class="mk">${label}</div><div class="mv">${n}（${info.element}）</div></div>`;
-  }).join('');
-
-  nameCardGrid.innerHTML = '';
-  Object.entries(grids).forEach(([label, n]) => {
-    const info = stemInfo(n);
-    let shishenLine = '';
-    if (dayMaster) {
-      const idx = STEM_ORDER.indexOf(info.stem);
-      const shishen = DAYMASTER_TABLE[dayMaster][idx];
-      const liuqin = SHIEN_LIUQIN[shishen];
-      shishenLine = `<br>十神：${shishen}${liuqin ? `（${gender === 'male' ? '男命' : '女命'}六親：${liuqin[gender]}）` : ''}`;
-    }
-    const details = document.createElement('details');
-    details.className = 'card';
-    details.innerHTML = `
-      <summary>
-        <span class="tag">${label}</span>
-        <span class="headline">
-          <span class="val">${n}</span>
-          <span class="digit">${info.stem}・${info.element}</span>
-        </span>
-        <span class="chev">›</span>
-      </summary>
-      <div class="desc">六親宮位：${GRID_PALACE[label]}${shishenLine}</div>
-    `;
-    nameCardGrid.appendChild(details);
-  });
-
-  nameEmptyState.style.display = 'none';
-  nameResult.style.display = 'block';
-});
-
-
-/* ---------- 身分證生命歷程分頁（依「東方靈數」演算法：0 承接前一碼、5 使前後兩碼往返顯性放大） ---------- */
-const MINGGE_ALIAS = {
-  '天醫':'財富','生氣':'貴人','延年':'責任','伏位':'固執',
-  '絕命':'波動','禍害':'衝擊','五鬼':'詭異','六煞':'矛盾'
-};
-const AGE_LABELS = ['0–10歲','11–15歲','16–20歲','21–25歲','26–30歲','31–35歲','36–40歲','41–45歲','46–50歲','51–70歲'];
-
-// 依東方靈數規則展開序列：0→承接前一碼（若在最前面則承接後一碼）；
-// 5→若前後都有碼，展開成「後一碼、前一碼」（形成來回放大）；若只有一邊，就承接那一邊
-function expandEasternSequence(seq) {
-  const out = [];
-  const n = seq.length;
-  for (let i = 0; i < n; i++) {
-    const d = seq[i];
-    const prev = i > 0 ? seq[i-1] : null;
-    const next = i < n-1 ? seq[i+1] : null;
-    if (d === '0') {
-      out.push(prev !== null ? prev : (next !== null ? next : d));
-    } else if (d === '5') {
-      if (prev !== null && next !== null) out.push(next, prev);
-      else out.push(prev !== null ? prev : (next !== null ? next : d));
-    } else {
-      out.push(d);
-    }
-  }
-  return out;
+  const c = ls.combo;
+  return `<div class="plate-star-list"><div class="plate-star">
+    <span class="ps-name ${lsCls(c)}">${ls.last3}</span>
+    <span class="ps-desc"><b>${c.title}</b>：${c.desc}</span>
+    <div class="ps-fix">${c.cat}<br>${c.note}</div>
+  </div></div>`;
 }
-function rawSegments(seq) {
-  const expanded = expandEasternSequence(seq);
-  const segs = [];
-  for (let i = 0; i < expanded.length - 1; i++) {
-    const a = expanded[i], b = expanded[i+1];
-    segs.push({ a, b, star: a === b ? '伏位' : (lookupStar(a, b) || '伏位') });
-  }
-  return segs;
+function lingshuBadges(ls) {
+  if (!ls.combo) return '';
+  return `<span class="ling-badge ${lsCls(ls.combo)}">${ls.combo.mine ? '末三碼地雷' : '末三碼'}${ls.last3}</span>`;
 }
-// 類型統計要用「伏位承接前一個顯示星」的版本（人生大運表則維持原始字面星）
-function withInheritance(segs) {
-  let last = null;
-  return segs.map(s => {
-    const display = (s.star === '伏位' && last !== null) ? last : s.star;
-    last = display;
-    return { ...s, display };
-  });
+function lingshuReferenceHTML() {
+  const cats = [...new Set(LS_COMBOS.map(c => c.cat))];
+  return cats.map(cat => `
+    <div class="csection-label" style="margin-top:12px;">${cat}</div>
+    <div class="plate-star-list">${LS_COMBOS.filter(c => c.cat === cat).map(c => `
+      <div class="plate-star">
+        <span class="ps-name ${lsCls(c)}">${c.codes.join('・')}</span>
+        <span class="ps-desc"><b>${c.title}</b>：${c.desc}</span>
+        <div class="ps-fix">${c.note}</div>
+      </div>`).join('')}</div>`).join('');
 }
+(function () {
+  const el = document.getElementById('lingshuRefBody');
+  if (el) el.innerHTML = lingshuReferenceHTML();
+})();
 
-const idcardInput = document.getElementById('idcardInput');
-const idcardHint = document.getElementById('idcardHint');
-const idcardAnalyzeBtn = document.getElementById('idcardAnalyzeBtn');
-const idcardEmptyState = document.getElementById('idcardEmptyState');
-const idcardResult = document.getElementById('idcardResult');
-const idcardStageList = document.getElementById('idcardStageList');
-const idcardMostLabel = document.getElementById('idcardMostLabel');
-const idcardMostSub = document.getElementById('idcardMostSub');
-
-idcardInput.addEventListener('input', () => {
-  const v = idcardInput.value.trim();
-  idcardHint.textContent = v ? `已輸入 ${v.length} 個字元` : '尚未輸入';
-});
-
-function parseIdCard(raw) {
-  const v = raw.trim().toUpperCase();
-  if (!/^[A-Z][0-9]{9}$/.test(v)) return null;
-  const letterNum = v.charCodeAt(0) - 64;
-  const letterDigits = String(letterNum).padStart(2, '0');
-  return (letterDigits + v.slice(1)).split('');
-}
-
-idcardAnalyzeBtn.addEventListener('click', () => {
-  const raw = idcardInput.value.trim();
-  if (!raw) return;
-  const seq = parseIdCard(raw);
-  if (!seq) {
-    idcardStageList.innerHTML = '<div class="empty-state">格式需為 1 個英文字母加 9 個數字（例如 L123464910）。</div>';
-    idcardMostLabel.textContent = '';
-    idcardMostSub.textContent = '';
-    idcardEmptyState.style.display = 'none';
-    idcardResult.style.display = 'block';
-    return;
-  }
-
-  // 人生大運：用完整11碼序列（含開頭字母換算出的碼）
-  const ageSegs = rawSegments(seq);
-
-  // 類型統計：字母換算後如果開頭是0，這裡不看，直接去掉
-  const tallySeqRaw = (seq[0] === '0') ? seq.slice(1) : seq;
-  const tallySegs = withInheritance(rawSegments(tallySeqRaw));
-
-  idcardStageList.innerHTML = '';
-  ageSegs.forEach((seg, i) => {
-    const ageLabel = AGE_LABELS[i] || `第${i+1}段（超出已知年齡對照，僅列順序）`;
-    const alias = MINGGE_ALIAS[seg.star] || seg.star;
-    const cls = STAR_LEVEL[seg.star] || 'mixed';
-    const details = document.createElement('details');
-    details.className = 'candidate';
-    details.innerHTML = `
-      <summary>
-        <span class="rank">${i+1}</span>
-        <span class="cnum">${seg.a}${seg.b}</span>
-        <span class="cscore" style="font-size:14px;">${ageLabel}</span>
-        <div class="cbadges">
-          <span class="ling-badge ${cls}">${seg.star}（${alias}）</span>
-        </div>
-        <span class="chev">›</span>
-      </summary>
-      <div class="cbody">
-        <div class="csection-label">第 ${i+1} 段</div>
-        <div style="color:var(--ink-soft);font-size:13.5px;line-height:1.75;">
-          雙碼 ${seg.a}${seg.b}，命格為「${seg.star}」（別名：${alias}）。此為人生大運表的字面星，不做伏位承接處理。
-        </div>
-      </div>
-    `;
-    idcardStageList.appendChild(details);
-  });
-
-  const tally = {};
-  tallySegs.forEach(s => { tally[s.display] = (tally[s.display] || 0) + 1; });
-  const sorted = Object.entries(tally).sort((a,b) => b[1] - a[1]);
-  if (sorted.length) {
-    const [topStar, topCount] = sorted[0];
-    const pct = ((topCount / tallySegs.length) * 100).toFixed(1);
-    const alias = MINGGE_ALIAS[topStar] || topStar;
-    idcardMostLabel.textContent = `您為「${topStar}」型的人（${alias}）`;
-    idcardMostSub.textContent = `類型統計（伏位已承接前一個星，開頭0已略過）：${sorted.map(([s,c]) => `${s} ${c}次(${((c/tallySegs.length)*100).toFixed(1)}%)`).join('、')}，共 ${topCount} 次（${pct}%）最明顯`;
-  }
-
-  idcardEmptyState.style.display = 'none';
-  idcardResult.style.display = 'block';
-});
-
+document.getElementById('lingshuRefBody').innerHTML = lingshuReferenceHTML();
 
 /* ---------- 手機號碼分頁：雙人配對 ---------- */
 const PALACE_ELEMENT = {};
@@ -2559,75 +2299,653 @@ pairAnalyzeBtn.addEventListener('click', () => {
 
 renderHanziHistoryList();
 
-/* ── 收款帳號 ───────────────────────────────────────────
-   帳號刻意不以明文字串寫在原始碼裡，改用字元碼保存。
-   目的是避免被 GitHub 程式碼搜尋、搜尋引擎與文字爬蟲「順手」大量收割。
-   注意：這只擋自動掃描，不是安全機制 —— 任何人點下「顯示」或
-   打開開發者工具一樣拿得到。真正限制損害的是「用專用帳戶收款」。 */
-const PAYEE = {
-  code: [56,50,52],
-  acct: [49,49,49,48,48,51,51,55,56,54,49,57]
+/* ══════════════════════════════════════════════════════════════════
+   公司統編 · AI 解讀
+   ══════════════════════════════════════════════════════════════════
+   排盤（宮位／八神／九星／八門／天干／地干、八星配對、五行生剋）全部
+   在本機用固定對照表算，跟其他分頁同一組引擎，可重現、不需要連網。
+   網頁本身不呼叫 AI：只負責組出提示詞，按「複製提示詞」後由使用者自己
+   貼到 Claude／ChatGPT。（2026-11-29 起拿掉「產生 AI 解讀」，worker/ 目前沒用到。）
+   ────────────────────────────────────────────────────────────────── */
+
+
+/* ── 五行對照 ─────────────────────────────────────────
+   八神、九星的五行直接從上面的解說字典解析出來，確保跟卡片上顯示的
+   文字一致；硬編第二份對照表遲早會跟字典對不起來。 */
+const SHEN_ELEMENT = {};
+Object.entries(SHEN_DESC).forEach(([k, v]) => {
+  const m = v.match(/屬性：([^\n，]+)/);          // 例：「屬性：乾金，大兇」→ 乾金
+  if (!m) return;
+  const hit = [...m[1]].reverse().find(ch => '木火土金水'.includes(ch));
+  if (hit) SHEN_ELEMENT[k] = hit;
+});
+const STAR_ELEMENT = {};
+Object.entries(STAR_DESC).forEach(([k, v]) => {
+  const m = v.match(/五行：([木火土金水])/);
+  if (m) STAR_ELEMENT[k] = m[1];
+});
+// 天干五行是干支的固定配置：甲乙木、丙丁火、戊己土、庚辛金、壬癸水。
+const GAN_ELEMENT = {
+  '值符(甲)':'木','乙':'木','丙':'火','丁':'火','戊':'土',
+  '己':'土','庚':'金','辛':'金','壬':'水','癸':'水'
 };
-const payeeText = a => a.map(c => String.fromCharCode(c)).join('');
+// 八門五行採通行定法。兩份原始教材（33本／林博）都沒有明寫八門的五行，
+// 所以這一項的來源跟其他五項不同，提示詞裡會照實標出來，不要讓 AI
+// 以為它跟宮位、八神一樣有教材背書。
+const DOOR_ELEMENT = {
+  '休門':'水','生門':'土','傷門':'木','杜門':'木',
+  '景門':'火','死門':'土','驚門':'金','開門':'金'
+};
 
-document.getElementById('revealBtn').addEventListener('click', () => {
-  document.getElementById('bankCode').textContent = payeeText(PAYEE.code);
-  document.getElementById('bankAccount').textContent = payeeText(PAYEE.acct);
-  document.getElementById('bankCodeRow').hidden = false;
-  document.getElementById('bankAcctRow').hidden = false;
-  document.getElementById('revealRow').hidden = true;
-});
+// 盤面六項的五行統計：誰最旺、誰被最旺的那一行剋
+function fiveElementProfile(items) {
+  const ELEMS = ['木','火','土','金','水'];
+  const counts = {}; ELEMS.forEach(e => counts[e] = 0);
+  items.forEach(it => { if (counts[it.element] !== undefined) counts[it.element]++; });
+  const present = ELEMS.filter(e => counts[e] > 0);
+  const max = Math.max(...ELEMS.map(e => counts[e]));
+  const strongest = ELEMS.filter(e => counts[e] === max && counts[e] > 0);
+  const rows = ELEMS.map(e => ({
+    element: e,
+    count: counts[e],
+    shengMe: present.filter(p => SHENG[p] === e),   // 生我的（盤中有出現的）
+    keMe:    present.filter(p => KE[p] === e),      // 剋我的
+    iSheng:  present.filter(p => SHENG[e] === p),   // 我生的
+    iKe:     present.filter(p => KE[e] === p)       // 我剋的
+  }));
+  // 受剋：盤中有出現、而且被「最旺的五行」所剋；數量少的排前面
+  const pressured = rows
+    .filter(r => r.count > 0 && r.keMe.some(k => strongest.includes(k)))
+    .sort((a, b) => a.count - b.count);
+  return { counts, rows, strongest, pressured, max, present };
+}
 
-/* 分頁列的「支持」連結：展開贊助區塊並捲過去 */
-document.querySelector('.support-jump').addEventListener('click', e => {
-  e.preventDefault();
-  const card = document.getElementById('supportCard');
-  card.open = true;
-  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
+/* ── 排盤 ─────────────────────────────────────────── */
+function analyzeCompany(vatRaw, biz, question) {
+  const digits = (vatRaw || '').replace(/[^0-9]/g, '');
+  if (digits.length < 6) {
+    return { error: `統一編號需要至少 6 位數字才能起單宮，目前只讀到 ${digits.length} 位（原始輸入：${vatRaw || '（空白）'}）。` };
+  }
+  const last6 = digits.slice(-6);
+  const reading = computeReading(last6);
+  const pairs = baxingPairs([...digits]);
+  const ending = pairs.length ? endingVerdict(pairs) : null;
+  const combo = (GAN_COMBO[reading.gan1] && GAN_COMBO[reading.gan1][reading.gan2]) || null;
+  const items = qimenItems(reading);
+  const profile = fiveElementProfile(items);
 
-/* ── 支持這個工具：一鍵複製 ───────────────────────── */
-document.querySelectorAll('.copy-btn[data-copy-target]').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const el = document.getElementById(btn.dataset.copyTarget);
-    if (!el) return;
-    const text = el.textContent.trim();
-    const original = btn.textContent;
-    let ok = false;
-    try {
-      // clipboard API 只在 https / localhost 下可用，失敗時退回 execCommand
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0;';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-    } catch (err) {
-      ok = false;
-    }
-    if (ok) {
-      btn.textContent = '已複製';
-      btn.classList.add('copied');
-    } else {
-      // 不要吞掉失敗：告訴使用者為什麼，並把文字選起來讓他自己複製
-      btn.textContent = '請手動複製';
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-    }
-    setTimeout(() => {
-      btn.textContent = original;
-      btn.classList.remove('copied');
-    }, 1800);
+  return {
+    vatRaw: vatRaw || '', digits, last6, biz: biz || '', question: question || '',
+    reading, pairs, ending, combo, items, profile,
+    vatWarn: digits.length !== 8
+      ? `注意：台灣統一編號是 8 碼，這組讀到 ${digits.length} 碼，已直接取末六碼起盤，請確認沒有輸入錯。`
+      : null
+  };
+}
+
+// 單宮六項＋五行：公司統編與手機號碼共用同一份，免得兩邊的解說或五行對不起來。
+function qimenItems(reading) {
+  return [
+    { slot:'宮位', key:'palace', value:reading.palace, element:PALACE_ELEMENT[reading.palace], desc:PALACE_DESC[reading.palace], note:'所處的環境、處境、做事的平台、空間方位、能否發揮' },
+    { slot:'八神', key:'shen',   value:reading.shen,   element:SHEN_ELEMENT[reading.shen],     desc:SHEN_DESC[reading.shen],     note:'外在的助力或阻力、遇到什麼樣的人' },
+    { slot:'九星', key:'star',   value:reading.star,   element:STAR_ELEMENT[reading.star],     desc:STAR_DESC[reading.star],     note:'才能、天賦、擅長什麼' },
+    { slot:'八門', key:'door',   value:reading.door,   element:DOOR_ELEMENT[reading.door],     desc:DOOR_DESC[reading.door],     note:'有無門路、心態、做事的風格' },
+    { slot:'天干', key:'gan1',   value:reading.gan1,   element:GAN_ELEMENT[reading.gan1],      desc:GAN_DESC[reading.gan1],      note:'外在的行為' },
+    { slot:'地干', key:'gan2',   value:reading.gan2,   element:GAN_ELEMENT[reading.gan2],      desc:GAN_DESC[reading.gan2],      note:'內在的行為' }
+  ];
+}
+
+// 手機號碼的 AI 素材：沿用號碼卡片已經算好的 reading，不重新起盤。
+function analyzePhoneForAi(c, question) {
+  const items = qimenItems(c.reading);
+  return { raw: c.raw, digits: c.digits, last6: c.last6, reading: c.reading, items, profile: fiveElementProfile(items),
+           pairs: c.pairs, ending: c.pairs.length ? endingVerdict(c.pairs) : null, question: question || '' };
+}
+
+/* ── 排盤卡片 ─────────────────────────────────────── */
+function companyResultHTML(c) {
+  const r = c.reading;
+  const hazardBits = [];
+  if (r.doorHit) hazardBits.push('門迫');
+  if (r.ganHit) hazardBits.push('擊刑');
+
+  const elemRows = c.profile.rows.map(row => {
+    const cls = c.profile.strongest.includes(row.element) && row.count > 0 ? 'strongest'
+      : (c.profile.pressured.some(p => p.element === row.element) ? 'pressured' : '');
+    const who = c.items.filter(i => i.element === row.element).map(i => `${i.slot}${i.value}`).join('、');
+    return `<tr class="${cls}">
+      <td class="num"><b>${row.element}</b></td>
+      <td class="num">${row.count}</td>
+      <td>${who || '—'}</td>
+      <td class="num">${row.shengMe.join('、') || '—'}</td>
+      <td class="num">${row.keMe.join('、') || '—'}</td>
+    </tr>`;
+  }).join('');
+
+  return `
+    <div class="vat-card">
+      <div class="csection-label">排盤（末六碼 ${c.last6}）</div>
+      <div class="ling-line">
+        <b>${c.reading.score} 分・${verdictFor(c.reading.score)}</b>
+        <span class="ling-badge ${hazardBits.length ? 'warn' : 'good'}" style="margin-left:8px;">${hazardBits.length ? '犯' + hazardBits.join('、') : '未犯門迫、擊刑'}</span>
+      </div>
+      ${c.vatWarn ? `<div class="addr-notice">${c.vatWarn}</div>` : ''}
+      <div class="mini-grid" style="grid-template-columns:repeat(3,1fr);">
+        ${c.items.map(i => `<div class="mini-chip"><div class="mk">${i.slot}・${i.element || '？'}</div><div class="mv">${i.value}</div></div>`).join('')}
+      </div>
+      ${c.combo ? `<div class="ling-line"><b>天干地干組合：${c.combo[0]}</b><span>${c.combo[1]}</span></div>` : ''}
+    </div>
+
+    <div class="vat-card">
+      <div class="csection-label">五行生剋（盤面六項）</div>
+      <table class="elem-table">
+        <thead><tr><th>五行</th><th>次數</th><th>來自</th><th>被誰生</th><th>被誰剋</th></tr></thead>
+        <tbody>${elemRows}</tbody>
+      </table>
+      <div class="ling-line" style="margin-top:10px;">
+        <b>最旺：${c.profile.strongest.join('、') || '—'}（${c.profile.max} 項）</b>
+        <span>${c.profile.pressured.length ? '受剋：' + c.profile.pressured.map(p => `${p.element}（${p.count} 項，被${p.keMe.filter(k => c.profile.strongest.includes(k)).join('、')}剋）`).join('；') : '盤面沒有被最旺五行直接剋到的項目'}</span>
+      </div>
+    </div>
+
+    <div class="vat-card">
+      <div class="csection-label">數字易經八星（完整統編 ${c.digits} 兩兩配對）</div>
+      <div class="pair-row">${c.pairs.length
+        ? c.pairs.map(p => `<span class="pair-chip ${STAR_LEVEL[p.displayStar] || 'mixed'}">${pairLabel(p)}</span>`).join('')
+        : '<span class="pair-chip mixed">可用數字太少，無法配對</span>'}</div>
+      ${c.ending ? `<div class="ling-line" style="margin-top:10px;"><b>${c.ending.label}</b><span class="ling-badge ${c.ending.cls}" style="margin-left:8px;">${c.ending.good ? '吉' : '凶'}</span></div>` : ''}
+    </div>
+
+    <div class="vat-card">
+      <div class="csection-label">AI 解讀</div>
+      <div class="ai-actions">
+        <button class="ai-btn" id="aiCopyBtn" type="button">複製提示詞</button>
+        <span class="ai-status" id="aiStatus">按下會把提示詞複製到剪貼簿，貼到 Claude 或 ChatGPT 就可以了</span>
+      </div>
+      <div class="ai-out" id="aiOut"></div>
+      <div class="legend-note" style="margin-top:14px;">
+        上面的排盤是本機用固定對照表算的，可重現。AI 那段是語言模型寫的推論，不是事實查證 —— 統編對不對、公司在不在營業、有沒有欠稅，一律以公開資料庫為準。
+      </div>
+    </div>
+  `;
+}
+
+/* ── 提示詞 ───────────────────────────────────────── */
+// 單宮六項＋五行統計的素材段落：手機號碼與奇門占卜共用。
+function pushSingleGongMaterial(L, c, label = '六碼') {
+  L.push(`起單宮用的${label}：${c.last6}（第1碼定宮位、第2碼定八神、第3碼定九星、第4碼定八門、第5碼定天干、第6碼定地干）`);
+  L.push('');
+  c.items.forEach((i, idx) => {
+    L.push(`── ${i.slot}（第${idx + 1}碼 ${c.last6[idx]}）：${i.value}｜五行：${i.element || '未定'}｜這一項在單宮裡代表：${i.note}`);
+    L.push(i.desc || '（字典中無此項解說）');
+    L.push('');
   });
+  L.push('── 五行統計（只統計上面六項）：');
+  c.profile.rows.forEach(row => {
+    const who = c.items.filter(i => i.element === row.element).map(i => `${i.slot}${i.value}`).join('、');
+    L.push(`  ${row.element}：${row.count} 項${who ? `（${who}）` : ''}；盤中生它的有 ${row.shengMe.join('、') || '無'}；盤中剋它的有 ${row.keMe.join('、') || '無'}`);
+  });
+  L.push(`  最旺：${c.profile.strongest.join('、') || '無'}（${c.profile.max} 項）`);
+  L.push(`  受剋（被最旺的五行所剋且盤中有出現）：${c.profile.pressured.length ? c.profile.pressured.map(p => `${p.element}（${p.count} 項）`).join('、') : '無'}`);
+  L.push('');
+}
+
+// 四害（門迫、擊刑）逐項說明：本宮的忌門／忌干是什麼、本局哪一項犯到。
+// 判定沿用 computeReading 的 HAZARD 表，這裡只負責把查表結果寫清楚，不重新判定。
+function hazardLinesForPrompt(r) {
+  const hz = HAZARD[r.pI];
+  const ganName = g => (g === '符' ? '值符(甲)' : g);
+  const L = [];
+  L.push(`── 四害檢查（程式依「第1碼定出的宮位」查門迫、擊刑對照表，不是你推的，請直接採用）：`);
+  L.push(`  門迫：${r.palace}的門迫門為 ${hz.door.join('、')}；本局八門為 ${r.door}（五行${DOOR_ELEMENT[r.door] || '未定'}）→ ${r.doorHit ? '犯門迫' : '未犯'}`);
+  if (hz.gan.length) {
+    const g1 = ganMatches(r.gan1, hz.gan), g2 = ganMatches(r.gan2, hz.gan);
+    L.push(`  擊刑：${r.palace}的擊刑干為 ${hz.gan.map(ganName).join('、')}；天干 ${r.gan1} → ${g1 ? '犯擊刑' : '未犯'}；地干 ${r.gan2} → ${g2 ? '犯擊刑' : '未犯'}`);
+  } else {
+    L.push(`  擊刑：${r.palace}在對照表裡沒有擊刑干，本局天干 ${r.gan1}、地干 ${r.gan2} 都不會犯擊刑`);
+  }
+  const hits = [r.doorHit ? '門迫' : '', r.ganHit ? '擊刑' : ''].filter(Boolean);
+  L.push(`  結論：${hits.length ? '犯 ' + hits.join('、') : '未犯門迫、擊刑'}`);
+  return L;
+}
+
+// 2026-12-01 新格式的後半段（手機號碼、奇門占卜、公司統編共用）：
+// 盤面重點只寫象義 → 五個小節才寫生活情境並附括號依據 → 總結 → 限制。
+// opts.limits：程式沒有做的事；opts.baxing：八星要怎麼讀（沒有八星就不給）；
+// opts.sections：第二部分五個小標題；opts.scene：每一點要落到什麼情境；opts.scoreRule：分數規則（不給就用預設）。
+// opts.principle：優勢與風險的分析原則用哪一版（business／personal／home，不給就是 personal）。
+// opts.overview：自訂「盤面重點」的寫法（地址只有八星時用）；opts.cite：自訂括號依據的格式範例；opts.facts：寫法規則裡「程式給的什麼」要直接寫。
+// 優勢與風險的分析原則（2026-12-01 使用者指定）：
+// business 是使用者給的原文，用在公司統編、店面用途的地址、虎鐵；
+// personal（手機、占卜、沒選用途的地址）與 home（住家）是依主題改寫的版本，第三段照原文。
+const ANALYSIS_PRINCIPLES = {
+  business: [
+    '在分析優勢時，必須優先找出盤面中最有商業價值、最符合指定產業特性的象義組合，不可只從一般人際、情緒、管理或財務角度切入。',
+    '尤其當兩顆星可以組成具有產業意義的商業模式時，必須明確指出，例如美感如何轉化為消費需求、專業如何轉化為收入、服務體驗如何轉化為會員續約。',
+    '弱項與風險則應分析同一組合可能產生的另一面，不可為了強調優勢而忽略其負面作用。'
+  ],
+  personal: [
+    '在分析優勢時，必須優先找出盤面中最能回應「我想看的」主題、最有實際作用的象義組合，不可只停在籠統的人際、情緒或財務描述。',
+    '尤其當兩顆星可以組成跟主題直接相關的具體作用時，必須明確指出，例如貴人如何轉化為升遷或合作機會、人緣如何轉化為感情進展、專業能力如何轉化為收入。',
+    '弱項與風險則應分析同一組合可能產生的另一面，不可為了強調優勢而忽略其負面作用。'
+  ],
+  home: [
+    '在分析優勢時，必須優先找出盤面中最能回應「我想看的」主題、最貼近這個家實際生活的象義組合，不可只停在籠統的人際、情緒或財務描述。',
+    '尤其當兩顆星可以組成跟居住生活直接相關的具體作用時，必須明確指出，例如穩定的能量如何轉化為家人的安定感、貴人如何轉化為家人之間的支持、人緣如何轉化為鄰里關係。',
+    '弱項與風險則應分析同一組合可能產生的另一面，不可為了強調優勢而忽略其負面作用。'
+  ]
+};
+function tianfuLimit(reading) {
+  if (reading.star !== '天輔星' || !STAR_ELEMENT['天輔星'] || STAR_ELEMENT['天輔星'] === '木') return null;
+  return `本工具字典把天輔星的五行標為「${STAR_ELEMENT['天輔星']}」，傳統多作「木」。判斷用到這一點時，請說明你採哪一個。`;
+}
+function pushStructuredTail(L, opts) {
+  const numbered = arr => arr.filter(Boolean).forEach((t, i) => L.push(`${i + 1}. ${t}`));
+  L.push('【程式沒有做的事（不要自己補，寫在最後的「限制」裡）】');
+  numbered(opts.limits);
+  L.push('');
+
+  L.push('【輸出格式：照這個順序，用這四個標題，開頭不要寫前言】');
+  L.push('一、盤面重點');
+  if (opts.overview) {
+    opts.overview.forEach(x => L.push(x));
+  } else {
+    L.push(`  依序寫：宮位、八神、九星、八門、天干、地干、五行生剋、四害${opts.baxing ? '、數字易經八星' : ''}。`);
+    L.push('  每一項兩到三句：程式給的結果，加上它在象義上代表什麼。這一部分只寫象義，不要舉生活例子、不要列「可能發生的情境」—— 生活情境只在第二部分寫一次。');
+    L.push('  五行生剋：標出哪個最旺、哪個受剋。');
+    L.push(`  四害：說明門迫、擊刑有沒有犯、犯在哪個元素上，會削弱或扭轉哪幾項的象義${opts.baxing ? '（含數字易經八星）' : ''}。沒犯也說明這對盤面代表什麼。`);
+    if (opts.baxing) L.push(`  數字易經八星：${opts.baxing}，留意能量級數高低與末位結局，並說明它跟單宮六項是互相呼應還是互相矛盾。`);
+  }
+  L.push(`二、${opts.sections}`);
+  L.push(`  用這五個小標題。每一點先寫結論，${opts.scene}，最後用括號註明盤面依據，寫出是哪幾項，${opts.cite || '格式像「（八門＋門迫、末位結局）」，但要換成本盤實際的星門名稱'}。`);
+  L.push('  不要把第一部分的象義解釋再寫一次；同一個盤面依據可以支撐不同的點，但每一點要講不同的事。');
+  L.push('三、總結');
+  L.push('  三到五句。');
+  L.push('四、限制');
+  L.push('  兩到四行，只寫上面【程式沒有做的事】裡跟這份解讀有關的部分。');
+  L.push('');
+
+  L.push('【優勢與風險的分析原則】');
+  (ANALYSIS_PRINCIPLES[opts.principle] || ANALYSIS_PRINCIPLES.personal).forEach(x => L.push(x));
+  L.push('');
+
+  L.push('【寫法規則】');
+  numbered([
+    `不要用【排盤事實】【象義推論】之類的標籤。程式給的${opts.facts || '數字、宮位、星門、五行、四害結果'}直接寫；推論一律用「可能」「容易」「傾向」的語氣，不要寫成斷言。`,
+    '凡是聽起來像事實的句子，必須是可以去查的。',
+    opts.scoreRule || '不要自己打分數、評等或做評分表（例如「個人能力：偏強」）—— 盤面沒有這種分數。',
+    '不要列出查證管道、查詢網站、應索取的資料，也不要寫「如何查證」之類的章節。',
+    '不要用任何「僅供參考、請理性看待」之類的免責套話收尾 —— 頁面上已經寫了。'
+  ]);
+}
+
+// 地址門牌版：只給數字易經八星＋末位結局，加上使用者選的用途與居住型態。
+// 2026-12-01 改成跟手機號碼同一套新格式（pushStructuredTail，盤面重點只寫八星）。
+// 編號用陣列自動排，條件項目有沒有出現都不會跳號。
+function buildAddressPrompt(r, ctx) {
+  const { use, living, question, defaultQuestion } = ctx;
+  const isHome = use === '住家';
+  const ev = r.verdicts ? r.verdicts.ending : null;
+  const L = [];
+
+  L.push('你是懂「數字易經八星」的分析者。');
+  L.push('以下八星配對是由程式用固定對照表算出來的，不是你推的，請直接採用，不要自己重新配對或改動任何一組。');
+  L.push('全程用繁體中文（台灣用語）回答。');
+  L.push('');
+
+  L.push('【素材：程式算出來的八星】');
+  L.push(`地址原文：${r.raw}`);
+  L.push(`換算後的數字：${r.digits}（只擷取阿拉伯數字；英文字母依 A=1、B=2…Z=26 換算；中文字與標點忽略）`);
+  L.push(`── 數字易經八星（用完整數字 ${r.digits} 依序兩兩配對；0 為隱性、5 為顯性放大，首尾遇 0／5 與唯一鄰居合看為伏位；伏位承接前一組的星與能量級數；能量級數 1 級最強、4 級最弱）：`);
+  L.push('  ' + r.pairs.map(p => pairLabel(p)).join('　｜　'));
+  if (ev) L.push(`  末位（劇本結局）：${ev.label}`);
+  L.push('');
+
+  L.push('【主體】');
+  L.push(use ? `這是一個用來當「${use}」的地址。` : '這是一個地址（使用者沒有選這個地址的用途）。');
+  if (isHome) L.push(living.length ? `居住型態：${living.join('、')}。` : '居住型態：使用者沒有選。');
+  L.push('');
+
+  L.push('【我想看的】');
+  L.push(question || defaultQuestion || (isHome
+    ? '（使用者沒有填想看的主題，請就住在這裡的整體運勢、財運、家人感情與健康一起談）'
+    : use
+      ? `（使用者沒有填想看的主題，請就在這裡開「${use}」的生意、財運與經營風險一起談）`
+      : '（使用者沒有填想看的主題，請就這個地址的整體運勢一起談）'));
+  L.push('');
+
+  const askLine = '扣住「我想看的」（誰、什麼場景、什麼動作）';
+  const scene = isHome
+    ? `再落到「住家」的實際生活情境${living.length ? `，並針對「${living.join('、')}」這樣的居住型態來談（例如誰比較容易受影響、家人之間會怎麼互動）` : ''}，${askLine}`
+    : use
+      ? `再落到在這裡開「${use}」的實際經營情境（客人、人手、進貨、營收、跟鄰居或房東的關係等），${askLine}`
+      : `再落到這個地址的實際使用情境，${askLine}`;
+  pushStructuredTail(L, {
+    limits: [
+      '地址換算只抓數字：路名、巷弄、樓層的中文字全部忽略，同一個地址寫法不同（例如有沒有寫樓層、「之1」寫在哪裡）會得到不同的數字。',
+      `${isHome ? '用途與居住型態' : '用途'}是使用者自己選的；程式不知道實際在這裡的人是誰、待了多久，也不知道房屋或店面的實際狀況。`
+    ],
+    overview: [
+      '  依數字順序逐組寫數字易經八星，最後寫末位結局。',
+      '  每一組一到兩句：程式給的星與能量級數，加上它在象義上代表什麼；有 0 隱、5 顯或伏位標記的，要說明它怎麼影響這一組。這一部分只寫象義，不要舉生活例子、不要列「可能發生的情境」—— 生活情境只在第二部分寫一次。',
+      '  整體走向：能量級數是越來越強還是越來越弱，末位結局代表什麼樣的收尾，跟前面各組是延續還是轉折。'
+    ],
+    sections: '優勢／弱項／風險／該注意的／不該注意的',
+    scene,
+    cite: '格式像「（第 3 組禍害、末位結局）」，但要換成本盤實際的組別與星名',
+    facts: '數字、八星組合與能量級數',
+    principle: isHome ? 'home' : (use || ctx.business) ? 'business' : 'personal'
+  });
+
+  return L.join('\n');
+}
+
+// 奇門占卜版：素材是單宮六項＋五行統計＋四害（六碼沒有八星可配），格式照使用者給的範本。
+// 2026-12-01 改成跟手機號碼同一套新格式（pushStructuredTail）。
+function buildDivinationPrompt(c) {
+  const L = [];
+  L.push('你是懂「意識奇門六位數字單宮速斷」的分析者。');
+  L.push('以下排盤是由程式用固定對照表算出來的，不是你推的，請直接採用，不要自己重新起局或改動任何一項。');
+  L.push('全程用繁體中文（台灣用語）回答。');
+  L.push('');
+
+  L.push('【素材：程式算出來的排盤】');
+  pushSingleGongMaterial(L, c);
+  hazardLinesForPrompt(c.reading).forEach(x => L.push(x));
+  L.push('');
+
+  L.push('【主體】');
+  L.push('這是一個意識奇門六位數字單宮速斷，占卜者當下第一時間想到的六個數字。');
+  L.push('');
+
+  L.push('【我想看的】');
+  L.push(c.question || '（使用者沒有填想看的主題，請就個性、財運、感情一起談）');
+  L.push('');
+
+  pushStructuredTail(L, {
+    limits: [
+      '這個排盤只吃了占卜者給的六個數字，沒有用到日期、時辰、節氣、陰陽遁與局數，不是傳統時家奇門的排盤，只起一個宮。',
+      '程式不知道這六個數字是不是真的在當下第一時間想到的，也不知道占卜者的實際狀況。',
+      '四害只檢查門迫、擊刑；入墓、空亡沒有算（空亡需要時辰旬首，單宮速斷沒有這個輸入），不要自己補算或推定。',
+      '八門的五行採通行定法，兩份原始教材（《33奇門數字易經》、林博《數字風水學》）都沒有明寫；其他五項的五行取自本工具內建字典。',
+      tianfuLimit(c.reading)
+    ],
+    sections: '優勢／弱項／風險／該注意的／不該注意的',
+    scene: '再落到「我想看的」在生活中的實際情境（誰、什麼場景、什麼動作）'
+  });
+
+  return L.join('\n');
+}
+
+// 手機號碼版：素材給單宮六項＋五行統計＋四害＋數字易經八星（不含皇極），格式照使用者給的範本。
+// 2026-12-01 改版：拆解只寫象義、生活情境只在五小節寫一次、每點括號附依據、限制移到最後；天輔星說明只在排到天輔星時出現。
+function buildPhonePrompt(c) {
+  const L = [];
+  L.push('你是懂「意識奇門六位數字單宮速斷」的分析者。');
+  L.push('以下排盤是由程式用固定對照表算出來的，不是你推的，請直接採用，不要自己重新起局或改動任何一項。');
+  L.push('全程用繁體中文（台灣用語）回答。');
+  L.push('');
+
+  L.push('【素材：程式算出來的排盤】');
+  pushSingleGongMaterial(L, c, '末六碼');
+  hazardLinesForPrompt(c.reading).forEach(x => L.push(x));
+  L.push('');
+
+  L.push(`── 數字易經八星（用完整號碼 ${c.digits} 依序兩兩配對；0 為隱性、5 為顯性放大，首尾遇 0／5 與唯一鄰居合看為伏位；伏位承接前一組的星與能量級數；能量級數 1 級最強、4 級最弱）：`);
+  L.push(c.pairs.length ? '  ' + c.pairs.map(p => pairLabel(p)).join('　｜　') : '  可用數字太少，無法配對');
+  if (c.ending) L.push(`  末位（劇本結局）：${c.ending.label}`);
+  L.push('');
+
+  L.push('【主體】');
+  L.push('這是一隻手機號碼（單宮取末六碼，八星用完整號碼）。');
+  L.push('');
+
+  L.push('【我想看的】');
+  L.push(c.question || '（使用者沒有填想看的主題，請就個性、財運、感情一起談）');
+  L.push('');
+
+  pushStructuredTail(L, {
+    limits: [
+      '單宮只吃了「手機號碼末六碼」，沒有用到日期、時辰、節氣、陰陽遁與局數，不是傳統時家奇門的排盤，只起一個宮。數字易經八星則是用完整號碼兩兩配對。',
+      '程式不知道這支號碼是誰在用、用了多久，也不知道使用者的實際狀況。',
+      '四害只檢查門迫、擊刑；入墓、空亡沒有算（空亡需要時辰旬首，單宮速斷沒有這個輸入），不要自己補算或推定。',
+      '八門的五行採通行定法，兩份原始教材（《33奇門數字易經》、林博《數字風水學》）都沒有明寫；其他五項的五行取自本工具內建字典。',
+      tianfuLimit(c.reading)
+    ],
+    baxing: '依號碼順序',
+    sections: '優勢／弱項／風險／該注意的／不該注意的',
+    scene: '再落到「我想看的」在生活中的實際情境（誰、什麼場景、什麼動作）'
+  });
+
+  return L.join('\n');
+}
+
+function buildCompanyPrompt(c) {
+  const r = c.reading;
+  const L = [];
+
+  L.push('你是同時懂「意識奇門六位數字單宮速斷」與「數字易經八星」的分析者。');
+  L.push('以下排盤是由程式用固定對照表算出來的，不是你推的，請直接採用，不要自己重新起局或改動任何一項。');
+  L.push('全程用繁體中文（台灣用語）回答。');
+  L.push('');
+
+  L.push('【素材：程式算出來的排盤】');
+  L.push(`統一編號：${c.digits}`);
+  L.push(`起單宮用的末六碼：${c.last6}（第1碼定宮位、第2碼定八神、第3碼定九星、第4碼定八門、第5碼定天干、第6碼定地干）`);
+  if (c.vatWarn) L.push(`※ ${c.vatWarn}`);
+  L.push('');
+  c.items.forEach((i, idx) => {
+    L.push(`── ${i.slot}（第${idx + 1}碼 ${c.last6[idx]}）：${i.value}｜五行：${i.element || '未定'}｜這一項在單宮裡代表：${i.note}`);
+    L.push(i.desc || '（字典中無此項解說）');
+    L.push('');
+  });
+
+  L.push(`── 工具自訂分數：${r.score} 分（${verdictFor(r.score)}）。加權方式：八神為六合／太陰／九天／值符 +20、九星為天心／天輔／天任 +20、八門為開／休／生 +40、天干與地干各為乙丙丁戊 +10，滿分 100。`);
+  hazardLinesForPrompt(r).forEach(x => L.push(x));
+  L.push('');
+
+  L.push('── 五行統計（只統計上面六項）：');
+  c.profile.rows.forEach(row => {
+    const who = c.items.filter(i => i.element === row.element).map(i => `${i.slot}${i.value}`).join('、');
+    L.push(`  ${row.element}：${row.count} 項${who ? `（${who}）` : ''}；盤中生它的有 ${row.shengMe.join('、') || '無'}；盤中剋它的有 ${row.keMe.join('、') || '無'}`);
+  });
+  L.push(`  最旺：${c.profile.strongest.join('、') || '無'}（${c.profile.max} 項）`);
+  L.push(`  受剋（被最旺的五行所剋且盤中有出現）：${c.profile.pressured.length ? c.profile.pressured.map(p => `${p.element}（${p.count} 項）`).join('、') : '無'}`);
+  L.push('');
+
+  L.push(`── 數字易經八星（用完整統編 ${c.digits} 依序兩兩配對；0 為隱性、5 為顯性放大，首尾遇 0／5 與唯一鄰居合看為伏位；伏位承接前一組的星與能量級數；能量級數 1 級最強、4 級最弱）：`);
+  L.push(c.pairs.length ? '  ' + c.pairs.map(p => pairLabel(p)).join('　｜　') : '  可用數字太少，無法配對');
+  if (c.ending) L.push(`  末位（劇本結局）：${c.ending.label}`);
+  L.push('');
+
+  L.push('【主體】');
+  L.push(`這是一家${c.biz ? `「${c.biz}」` : '（使用者沒有填公司名稱／行業別）'}的統一編號末六碼。`);
+  L.push('');
+
+  L.push('【我想看的】');
+  L.push(c.question || '（使用者沒有填想看的主題，請就這家公司的整體發展、體質與合作風險一起談）');
+  L.push('');
+
+  pushStructuredTail(L, {
+    limits: [
+      '這個排盤只吃了「統一編號末六碼」，沒有用到日期、時辰、節氣、陰陽遁與局數，不是傳統時家奇門的排盤，只起一個宮。數字易經八星則是用完整統編兩兩配對。',
+      '程式無法確認這組統一編號是否真的屬於使用者說的那家公司，也無法確認公司是否還在營業。',
+      '公司名稱與行業別是使用者自由輸入的，沒有跟任何資料庫核對過。',
+      '四害只檢查門迫、擊刑；入墓、空亡沒有算（空亡需要時辰旬首，單宮速斷沒有這個輸入），不要自己補算或推定。',
+      '八門的五行採通行定法，兩份原始教材（《33奇門數字易經》、林博《數字風水學》）都沒有明寫；其他五項的五行取自本工具內建字典。',
+      tianfuLimit(r),
+      '素材裡的分數是本工具自訂的加權，不是傳統奇門的標準評分，跨系統不可比較。'
+    ],
+    baxing: '依統編順序',
+    principle: 'business',
+    sections: '優勢／弱項／風險／該走的路／不該走的路',
+    scene: '再落到這一行、這家公司實際會發生的事，扣住「我想看的」（誰、什麼場景、什麼動作），要具體到可以拿去做決定',
+    scoreRule: '不要自己另外打分數、評等或做評分表（例如「體質：偏強」）—— 素材裡唯一的分數是工具自訂分數，要提到就照它寫。'
+  });
+
+  return L.join('\n');
+}
+
+/* ── 極簡 Markdown 呈現（只處理標題、粗體、清單、段落） ── */
+function aiEscape(s) {
+  return s.replace(/[&<>"]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch]));
+}
+
+/* ── 剪貼簿（失敗就講原因，不要假裝成功） ── */
+async function copyPlainText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return { ok: true };
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok ? { ok: true } : { ok: false, why: '瀏覽器拒絕了複製指令' };
+  } catch (err) {
+    return { ok: false, why: err && err.message ? err.message : String(err) };
+  }
+}
+
+const COPY_HINT = '按下會把提示詞複製到剪貼簿，貼到 Claude 或 ChatGPT 就可以了';
+// 「複製提示詞」按鈕：複製失敗時把提示詞直接顯示出來讓人手動選取，不要假裝成功。
+// build() 回傳 null 代表目前沒有可用的盤（例如占卜還沒輸入六碼），就不動作。
+function wireCopyPrompt(btn, statusEl, outEl, build) {
+  btn.addEventListener('click', async () => {
+    const prompt = build();
+    if (!prompt) return;
+    const res = await copyPlainText(prompt);
+    statusEl.classList.toggle('err', !res.ok);
+    statusEl.textContent = res.ok
+      ? '提示詞已複製，可以貼到 Claude 或 ChatGPT。'
+      : `複製失敗（${res.why}）。提示詞已顯示在下方，請自行選取複製。`;
+    outEl.innerHTML = res.ok ? '' : `<p>${aiEscape(prompt).replace(/\n/g, '<br>')}</p>`;
+  });
+}
+
+
+/* ── 分頁接線 ─────────────────────────────────────── */
+const vatInput = document.getElementById('vatInput');
+const vatBizInput = document.getElementById('vatBizInput');
+const vatQuestionInput = document.getElementById('vatQuestionInput');
+const vatQuestionChips = document.getElementById('vatQuestionChips');
+const vatHint = document.getElementById('vatHint');
+const vatAnalyzeBtn = document.getElementById('vatAnalyzeBtn');
+const vatEmptyState = document.getElementById('vatEmptyState');
+const vatResult = document.getElementById('vatResult');
+const vatHistoryEmpty = document.getElementById('vatHistoryEmpty');
+const vatHistoryList = document.getElementById('vatHistoryList');
+const vatHistoryClearBtn = document.getElementById('vatHistoryClearBtn');
+const VAT_HISTORY_KEY = 'qimen_vat_history_v1';
+const VAT_HISTORY_MAX = 20;
+
+function updateVatHint() {
+  const d = vatInput.value.replace(/[^0-9]/g, '');
+  vatHint.textContent = d.length
+    ? `已輸入 ${d.length} 碼${d.length >= 6 ? `，取末六碼 ${d.slice(-6)}` : '，還不夠 6 碼'}`
+    : '尚未輸入';
+}
+vatInput.addEventListener('input', updateVatHint);
+vatQuestionChips.querySelectorAll('button').forEach(b => {
+  b.addEventListener('click', () => { vatQuestionInput.value = b.dataset.q; });
 });
+
+function loadVatHistory() {
+  try { const raw = localStorage.getItem(VAT_HISTORY_KEY); return raw ? JSON.parse(raw) : []; }
+  catch (e) { return []; }
+}
+function saveVatHistory(list) {
+  try { localStorage.setItem(VAT_HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
+}
+function recordVatHistory(c) {
+  // 只存使用者輸入的原文，AI 產出的長文不存 —— localStorage 容量有限，
+  // 而且下次點開時盤是重算的，硬存舊文會跟新盤對不起來。
+  const list = loadVatHistory().filter(e => !(e.vat === c.vatRaw && e.biz === c.biz && e.question === c.question));
+  list.unshift({ vat: c.vatRaw, biz: c.biz, question: c.question, ts: Date.now() });
+  saveVatHistory(list.slice(0, VAT_HISTORY_MAX));
+  renderVatHistoryList();
+}
+function renderVatHistoryList() {
+  const list = loadVatHistory();
+  vatHistoryEmpty.style.display = list.length ? 'none' : 'block';
+  vatHistoryList.innerHTML = '';
+  list.forEach(entry => {
+    let mid = '無法重算', cls = 'mixed';
+    try {
+      const c = analyzeCompany(entry.vat, entry.biz, entry.question);
+      if (c.error) { mid = c.error; }
+      else {
+        cls = c.reading.hazardHit ? 'warn' : (c.reading.score >= 60 ? 'good' : 'mixed');
+        mid = `${c.last6} · ${c.reading.palace} · ${c.reading.score} 分${entry.biz ? ' · ' + entry.biz : ''}`;
+      }
+    } catch (err) { mid = '無法重算：' + (err && err.message ? err.message : String(err)); }
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'history-row';
+    row.innerHTML = `
+      <span class="history-dot" style="background:${CLASS_TO_VAR[cls]}"></span>
+      <span class="history-code">${entry.vat}</span>
+      <span class="history-mid">${mid}</span>
+      <span class="history-time">${relativeTime(entry.ts)}</span>
+    `;
+    row.addEventListener('click', () => {
+      vatInput.value = entry.vat;
+      vatBizInput.value = entry.biz || '';
+      vatQuestionInput.value = entry.question || '';
+      updateVatHint();
+      runVatAnalysis(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    vatHistoryList.appendChild(row);
+  });
+}
+vatHistoryClearBtn.addEventListener('click', () => {
+  if (!loadVatHistory().length) return;
+  if (confirm('確定要清除所有查詢紀錄嗎？')) { saveVatHistory([]); renderVatHistoryList(); }
+});
+
+function runVatAnalysis(record = true) {
+  const c = analyzeCompany(vatInput.value.trim(), vatBizInput.value.trim(), vatQuestionInput.value.trim());
+  if (c.error) {
+    vatResult.innerHTML = `<div class="vat-card"><div class="addr-notice">${c.error}</div></div>`;
+    vatEmptyState.style.display = 'none';
+    vatResult.style.display = 'block';
+    return;
+  }
+  vatResult.innerHTML = companyResultHTML(c);
+  vatEmptyState.style.display = 'none';
+  vatResult.style.display = 'block';
+
+  wireCopyPrompt(document.getElementById('aiCopyBtn'), document.getElementById('aiStatus'), document.getElementById('aiOut'),
+    () => buildCompanyPrompt(c));
+
+  if (record) recordVatHistory(c);
+}
+vatAnalyzeBtn.addEventListener('click', () => runVatAnalysis(true));
+vatInput.addEventListener('keydown', e => { if (e.key === 'Enter') runVatAnalysis(true); });
+
+renderVatHistoryList();
+
+/* ── 奇門占卜分頁的 AI 解讀 ─────────────────────────── */
+const divQuestionInput = document.getElementById('divQuestionInput');
+const divAiStatus = document.getElementById('divAiStatus');
+const divAiOut = document.getElementById('divAiOut');
+function resetDivAiStatus() {
+  const el = document.getElementById('divAiStatus');
+  el.className = 'ai-status';
+  el.textContent = COPY_HINT;
+}
+function buildCurrentDivPrompt() {
+  const reading = computeReading(currentDivCode);
+  const items = qimenItems(reading);
+  return buildDivinationPrompt({ last6: currentDivCode, reading, items, profile: fiveElementProfile(items), question: divQuestionInput.value.trim() });
+}
+wireCopyPrompt(document.getElementById('divAiCopyBtn'), divAiStatus, divAiOut,
+  () => (currentDivCode ? buildCurrentDivPrompt() : null));
+resetDivAiStatus();
 </script>
